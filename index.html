@@ -1,15 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unity Library | E-Corner Platform</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <style>
-        /* --- ADVANCED CSS VARIABLES (BRONZE + GREEN AMBIENT + IMAGE DESIGN) --- */
+ <head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260721-05-536556a"}');</script><script src="/_sdk/e358eac22bd01364.telemetry_sdk.js" integrity="sha512-KPxp3rw4K8Nu9ceWJc3gyM7srgaZxiFWOVbyu260EYzzAqdz10mfo5xyXrCx+wEKtGo77JbtmwXvFLbwrGzwvw=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unity Library | E-Corner Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <style>
         :root {
             --bg-cream: #fdf8f4;
             --bg-header-curve: #eae1d5;
@@ -17,7 +15,7 @@
             --bronze-mid: #bfa58a;
             --bronze-light: #d4a373;
             --bronze-gradient: linear-gradient(135deg, #d4a373, #8c6a46);
-            --green-dark: #1b4332; 
+            --green-dark: #1b4332;
             --green-light: #d8f3dc;
             --text-main: #2c241d;
             --text-muted: #7f7a75;
@@ -27,761 +25,756 @@
             --border-light: rgba(140, 106, 70, 0.1);
             --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             --sidebar-width: 260px;
+            --glow: none;
         }
 
-        /* --- DARK MODE VARIABLES --- */
         body.dark-mode {
-            --bg-cream: #161311;
-            --bg-header-curve: #221d19;
-            --white: #241d18;
+            --bg-cream: #0f0d0b;
+            --bg-header-curve: #1a1510;
+            --white: #1c1714;
             --text-main: #f5ece4;
             --text-muted: #a39c95;
-            --shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-            --shadow-soft: 0 15px 35px rgba(0, 0, 0, 0.4);
-            --border-light: rgba(212, 163, 115, 0.1);
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+            --shadow-soft: 0 15px 35px rgba(0, 0, 0, 0.5);
+            --border-light: rgba(212, 163, 115, 0.12);
             --green-dark: #2d6a4f;
             --green-light: #1b4332;
+            --glow: 0 0 20px rgba(212, 163, 115, 0.08);
         }
 
-        /* --- RESET & BASE --- */
+        body.dark-mode .sidebar-card { background: linear-gradient(135deg, #2d1f4e, #1a1235); color: #e0b0ff; }
+        body.dark-mode .book-item-card { box-shadow: var(--shadow-soft), var(--glow); }
+        body.dark-mode .btn-dark { background: #d4a373; color: #1a1510; }
+        body.dark-mode .btn-dark:hover { box-shadow: 0 5px 20px rgba(212, 163, 115, 0.4); }
+        body.dark-mode .quote-banner { background: linear-gradient(135deg, #1b4332, #0f2922); box-shadow: 0 20px 40px rgba(27, 67, 50, 0.4), inset 0 1px 0 rgba(255,255,255,0.05); }
+        body.dark-mode .hero-banner-overlay { background: linear-gradient(to top, rgba(15,13,11,0.95) 0%, rgba(15,13,11,0.4) 60%, transparent 100%); }
+        body.dark-mode .promo-tile { border-color: rgba(212,163,115,0.15); box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
+        body.dark-mode .filter-pill.active { box-shadow: 0 0 12px rgba(45,106,79,0.4); }
+        body.dark-mode .trending-item { box-shadow: var(--shadow-soft), var(--glow); }
+        body.dark-mode .stat-card { border-left-color: #d4a373; }
+        body.dark-mode .newsletter { background: var(--white); border-color: var(--border-light); }
+
         * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
-
-        body {
-            background-color: var(--bg-cream);
-            font-family: 'Poppins', sans-serif;
-            color: var(--text-main);
-            overflow-x: hidden;
-            line-height: 1.6;
-            transition: background-color 0.4s ease, color 0.4s ease;
-        }
-
+        body { background-color: var(--bg-cream); font-family: 'Poppins', sans-serif; color: var(--text-main); overflow-x: hidden; line-height: 1.6; transition: background-color 0.4s ease, color 0.4s ease; }
         .serif { font-family: 'Playfair Display', serif; }
-
-        /* Scroll Animations */
         .reveal { opacity: 0; transform: translateY(30px); transition: var(--transition); }
         .reveal.active { opacity: 1; transform: translateY(0); }
 
-        /* --- SIDEBAR NAVIGATION --- */
-        .sidebar {
-            width: var(--sidebar-width); height: 100vh; background: var(--white);
-            position: fixed; left: 0; top: 0;
-            display: flex; flex-direction: column; 
-            padding: 2.5rem 1.5rem; border-right: 1px solid var(--border-light);
-            z-index: 2000; transition: var(--transition);
-        }
-
-        .logo-container {
-            margin-bottom: 2.5rem; color: var(--text-main);
-            cursor: pointer; transition: var(--transition);
-            display: flex; align-items: center; gap: 10px; padding-left: 10px;
-        }
+        .sidebar { width: var(--sidebar-width); height: 100vh; background: var(--white); position: fixed; left: 0; top: 0; display: flex; flex-direction: column; padding: 2.5rem 1.5rem; border-right: 1px solid var(--border-light); z-index: 1000; transition: var(--transition); overflow-y: auto; }
+        .logo-container { margin-bottom: 2.5rem; color: var(--text-main); cursor: pointer; display: flex; align-items: center; gap: 10px; padding-left: 10px; }
         .logo-container h3 { font-weight: 800; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 1px; }
-
         .menu-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin: 1rem 0 0.5rem 10px; font-weight: 600; }
-
-        .nav-links { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; flex: 1; overflow-y: auto; scrollbar-width: none; }
-        .nav-links::-webkit-scrollbar { display: none; }
-
-        .nav-item {
-            color: var(--text-muted); cursor: pointer; transition: var(--transition);
-            display: flex; align-items: center; justify-content: flex-start;
-            gap: 15px; padding: 0.8rem 1rem; border-radius: 12px; width: 100%; font-weight: 500;
-        }
-
+        .nav-links { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; flex: 1; overflow-y: auto; }
+        .nav-item { color: var(--text-muted); cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 15px; padding: 0.8rem 1rem; border-radius: 12px; width: 100%; font-weight: 500; }
         .nav-item:hover { background: var(--bg-cream); color: var(--bronze-dark); }
         .nav-item.active { background: var(--bg-cream); color: var(--text-main); }
-        .nav-item.active i { color: #e76f51; }
-
-        .cart-badge {
-            margin-left: auto; background: #d64545; color: white; font-size: 0.65rem;
-            font-weight: bold; width: 20px; height: 20px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            opacity: 0; transform: scale(0); transition: var(--transition);
-        }
+        .cart-badge { margin-left: auto; background: #d64545; color: white; font-size: 0.65rem; font-weight: bold; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(0); transition: var(--transition); }
         .cart-badge.show { opacity: 1; transform: scale(1); }
+        .sidebar-card { background: #e0b0ff; border-radius: 16px; padding: 1.5rem; text-align: center; margin-top: auto; border: 1px solid var(--border-light); color: #111; }
 
-        .sidebar-card {
-            background: #e0b0ff;
-            border-radius: 16px; padding: 1.5rem; 
-            text-align: center; margin-top: 1rem; position: relative; overflow: hidden;
-            border: 1px solid var(--border-light);
-            color: #111;
-        }
-        .sidebar-card .card-icon { 
-            background: transparent; margin: 0 auto 0.5rem; display: flex; justify-content: center;
-        }
-        .sidebar-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 2px;}
-        .sidebar-card p { font-size: 0.75rem; font-weight: 500;}
-
-        /* Mobile Sidebar Overlay */
-        .sidebar-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5); backdrop-filter: blur(3px); z-index: 1500;
-            display: none; opacity: 0; transition: opacity 0.3s ease;
-        }
-        .sidebar-overlay.show { display: block; opacity: 1; }
-
-        /* --- MAIN WRAPPER & HEADER CURVE --- */
-        .main-content { margin-left: var(--sidebar-width); min-height: 100vh; display: flex; flex-direction: column; position: relative; z-index: 1;}
-        
-        .top-bg-curve {
-            position: absolute; top: 0; left: 0; width: 100%; height: 420px;
-            background: var(--bg-header-curve);
-            border-bottom-left-radius: 80px;
-            z-index: -1; transition: var(--transition);
-        }
+        .main-content { margin-left: var(--sidebar-width); min-height: 100vh; display: flex; flex-direction: column; position: relative; z-index: 1; }
+        .top-bg-curve { position: absolute; top: 0; left: 0; width: 100%; height: 420px; background: var(--bg-header-curve); border-bottom-left-radius: 80px; z-index: -1; transition: var(--transition); }
 
         .tab-content { display: none; animation: fadeIn 0.4s ease; flex: 1; position: relative; z-index: 1; }
         .tab-content.active { display: block; }
-        .tab-container { padding: 3rem 5%; }
+        .tab-container { padding: 4rem 5%; }
 
-        /* --- HEADER & SEARCH --- */
-        header {
-            padding: 2rem 5%; display: flex; justify-content: space-between; align-items: flex-start;
-            position: relative; z-index: 900; gap: 1rem;
-        }
-
-        .header-left { display: flex; flex-direction: column; gap: 1rem; width: 100%; max-width: 600px;}
-        .header-title-row { display: flex; align-items: center; gap: 1rem;}
-        .header-left h1 { font-size: clamp(2rem, 4vw, 2.5rem); font-weight: 700; color: var(--text-main); margin-bottom: 0;}
-        
-        #mobile-menu-btn { display: none; cursor: pointer; color: var(--text-main); background: var(--bg-cream); padding: 5px; border-radius: 8px; box-shadow: var(--shadow-soft);}
-
-        .header-tools { display: flex; align-items: center; gap: 1.5rem; margin-left: auto; height: fit-content; flex-wrap: wrap; justify-content: flex-end;}
+        header { padding: 2rem 5%; display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 900; }
+        .header-left { display: flex; flex-direction: column; gap: 1rem; width: 100%; max-width: 600px; }
+        .header-tools { display: flex; align-items: center; gap: 1.5rem; margin-left: auto; }
         .theme-toggle { cursor: pointer; color: var(--text-muted); transition: var(--transition); }
         .theme-toggle:hover { color: var(--bronze-dark); transform: rotate(15deg); }
-
-        .user-profile-header {
-            display: flex; align-items: center; gap: 10px; cursor: pointer;
-            padding: 0.4rem 0.8rem; border-radius: 50px; background: rgba(255,255,255,0.4);
-            transition: var(--transition); border: 1px solid var(--border-light);
-        }
-        .user-profile-header:hover { background: var(--white); box-shadow: var(--shadow-soft);}
+        .user-profile-header { display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 0.4rem 0.8rem; border-radius: 50px; }
         .user-profile-header img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
-        .user-profile-header span { font-weight: 500; font-size: 0.9rem; color: var(--text-main); display: block;}
 
-        .image-search-bar {
-            display: flex; background: var(--white); border-radius: 12px; padding: 0.5rem;
-            box-shadow: var(--shadow-soft); width: 100%; align-items: center; border: 1px solid var(--border-light);
-        }
-        .image-search-bar select {
-            border: none; background: transparent; padding: 0.5rem 1rem; color: var(--text-muted);
-            border-right: 1px solid var(--border-light); outline: none; cursor: pointer; font-family: inherit; font-weight: 500;
-        }
-        .image-search-bar input {
-            flex: 1; border: none; padding: 0.5rem 1rem; font-family: inherit; background: transparent;
-            color: var(--text-main); outline: none; min-width: 0; /* Prevents flex overflow on mobile */
-        }
+        .image-search-bar { display: flex; background: var(--white); border-radius: 12px; padding: 0.5rem; box-shadow: var(--shadow-soft); width: 100%; align-items: center; border: 1px solid var(--border-light); }
+        .image-search-bar select { border: none; background: transparent; padding: 0.5rem 1rem; color: var(--text-muted); border-right: 1px solid var(--border-light); cursor: pointer; font-family: inherit; font-weight: 500; }
+        .image-search-bar input { flex: 1; border: none; padding: 0.5rem 1rem; font-family: inherit; background: transparent; color: var(--text-main); }
 
-        /* --- BUTTONS --- */
-        .btn-dark {
-            background: #112a22; color: white; border: none; border-radius: 8px;
-            padding: 0.6rem 1.5rem; cursor: pointer; font-family: inherit; font-weight: 500; transition: var(--transition); white-space: nowrap;
-        }
+        .btn-dark { background: #112a22; color: white; border: none; border-radius: 8px; padding: 0.6rem 1.5rem; cursor: pointer; font-family: inherit; font-weight: 500; transition: var(--transition); }
         .btn-dark:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(17, 42, 34, 0.3); }
-
-        .btn-bronze {
-            background: var(--bronze-gradient); color: #fff; padding: 0.8rem 2rem;
-            border-radius: 50px; border: none; font-weight: 600; font-size: 1rem;
-            cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-            box-shadow: 0 10px 20px rgba(140, 106, 70, 0.3); transition: var(--transition); font-family: inherit;
-        }
+        .btn-bronze { background: var(--bronze-gradient); color: #fff; padding: 1rem 2.5rem; border-radius: 50px; border: none; font-weight: 600; font-size: 1rem; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 10px 20px rgba(140, 106, 70, 0.3); transition: var(--transition); font-family: inherit; }
         .btn-bronze:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(140, 106, 70, 0.5); }
-        .btn-outline { background: transparent; border: 1px solid var(--bronze-light); color: var(--bronze-dark); padding: 0.6rem 1.5rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: 500; transition: var(--transition);}
+        .btn-outline { background: transparent; border: 1px solid var(--bronze-light); color: var(--bronze-dark); padding: 0.6rem 1.5rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: 500; transition: var(--transition); }
         .btn-outline:hover { background: var(--bronze-light); color: var(--white); }
 
-        /* --- HOME TAB SPECIFICS --- */
-        .section-header { display: flex; justify-content: space-between; align-items: center; margin: 3rem 5% 1.5rem; flex-wrap: wrap; gap: 1rem;}
-        .section-header h2 { font-size: clamp(1.2rem, 3vw, 1.5rem); font-weight: 600; color: var(--text-main);}
-        .view-all-btn { background: var(--white); border: 1px solid var(--border-light); padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.8rem; cursor: pointer; color: var(--text-main); white-space: nowrap;}
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin: 3rem 5% 1.5rem; }
+        .section-header h2 { font-size: 1.5rem; font-weight: 600; }
+        .view-all-btn { background: var(--white); border: 1px solid var(--border-light); padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.8rem; cursor: pointer; color: var(--text-main); }
 
-        /* Hero Carousel Image Effect */
-        .book-gallery {
-            height: 380px; display: flex; justify-content: center; align-items: flex-end;
-            padding-bottom: 2rem; position: relative; margin-top: 1rem;
-        }
-        .book-gallery:hover .book-card { transform: rotate(0) translateX(0) translateY(-20px); margin: 0 10px; }
-        .book-card {
-            width: 180px; height: 260px; background: var(--white); border-radius: 12px;
-            position: absolute; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-            transition: var(--transition); cursor: pointer; overflow: hidden; border: 4px solid var(--white);
-        }
-        .book-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;}
-        .book-card:hover img { transform: scale(1.1); }
-        .b1 { transform: rotate(-12deg) translateX(-160px); z-index: 1; }
-        .b2 { transform: rotate(-5deg) translateX(-50px); z-index: 2; }
-        .b3 { transform: rotate(5deg) translateX(50px); z-index: 3; }
-        .b4 { transform: rotate(12deg) translateX(160px); z-index: 2; }
+        /* Promo Carousel */
+        .promo-carousel-wrapper { margin: 0 5% 2rem; overflow: hidden; border-radius: 20px; position: relative; }
+        .promo-carousel-track { display: flex; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .promo-tile { min-width: 100%; height: 260px; border-radius: 20px; position: relative; overflow: hidden; display: flex; align-items: flex-end; border: 1px solid var(--border-light); }
+        .promo-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .promo-tile-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(27,67,50,0.92) 0%, rgba(27,67,50,0.3) 60%, transparent 100%); }
+        .promo-tile-content { position: relative; z-index: 2; padding: 2rem; }
+        .promo-tile-content .badge { background: var(--bronze-light); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 0.25rem 0.8rem; border-radius: 50px; text-transform: uppercase; letter-spacing: 1px; display: inline-block; margin-bottom: 0.5rem; }
+        .promo-tile-content h2 { color: #fff; font-size: 1.8rem; margin-bottom: 0.25rem; }
+        .promo-tile-content p { color: rgba(255,255,255,0.8); font-size: 0.9rem; }
+        .promo-dots { position: absolute; bottom: 16px; right: 24px; display: flex; gap: 6px; z-index: 5; }
+        .promo-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: var(--transition); }
+        .promo-dot.active { background: #fff; width: 24px; border-radius: 4px; }
 
-        /* Horizontal Recommended Books */
-        .book-rec-wrapper { display: flex; gap: 1.5rem; overflow-x: auto; padding: 0 5% 2rem; scrollbar-width: none; align-items: flex-end;}
-        .book-rec-wrapper::-webkit-scrollbar { display: none; }
-        .book-rec-card-small {
-            min-width: 160px; height: 240px; background: var(--white); border-radius: 12px;
-            box-shadow: var(--shadow-soft); transition: var(--transition); cursor: pointer;
-            position: relative; overflow: hidden; border: 1px solid var(--border-light);
-        }
-        .book-rec-card-small:hover { transform: translateY(-10px); box-shadow: var(--shadow); border-color: var(--bronze-light);}
-        .book-rec-card-small img { width: 100%; height: 100%; object-fit: cover; }
-        .fav-icon { position: absolute; top: 10px; right: 10px; background: white; width: 30px; height: 30px; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #d64545; z-index: 10; opacity: 0; transition: var(--transition); box-shadow: 0 2px 10px rgba(0,0,0,0.1);}
-        .book-rec-card-small:hover .fav-icon { opacity: 1; }
+        .filter-pills { display: flex; gap: 0.75rem; flex-wrap: wrap; padding: 0 5%; margin-bottom: 1.5rem; }
+        .filter-pill { padding: 0.4rem 1.2rem; border-radius: 50px; border: 1px solid var(--border-light); background: var(--white); color: var(--text-muted); cursor: pointer; font-size: 0.85rem; font-family: inherit; font-weight: 500; transition: var(--transition); }
+        .filter-pill:hover, .filter-pill.active { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
 
-        /* Collection Grid */
-        .collection-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; padding: 0 5% 4rem;
-        }
-        .book-item-card {
-            background: var(--white); border-radius: 16px; padding: 1rem; box-shadow: var(--shadow-soft);
-            transition: var(--transition); cursor: pointer; display: flex; flex-direction: column; position: relative; border: 1px solid var(--border-light);
-        }
-        .book-item-card:hover { transform: translateY(-8px); box-shadow: var(--shadow); border-color: var(--bronze-light); }
-        .book-img-box { height: 240px; border-radius: 10px; overflow: hidden; margin-bottom: 1rem; position: relative; background: var(--bg-cream);}
+        .collection-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 2rem; padding: 0 5% 4rem; }
+        .book-item-card { background: var(--white); border-radius: 16px; padding: 1rem; box-shadow: var(--shadow-soft); transition: var(--transition); cursor: pointer; display: flex; flex-direction: column; position: relative; border: 1px solid var(--border-light); }
+        .book-item-card:hover { transform: translateY(-10px); box-shadow: var(--shadow); border-color: var(--bronze-light); }
+        .book-img-box { height: 280px; border-radius: 10px; overflow: hidden; margin-bottom: 1rem; position: relative; }
         .book-img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
         .book-item-card:hover .book-img-box img { transform: scale(1.05); }
-        .book-item-card h4 { font-size: 1.05rem; margin-bottom: 0.2rem; line-height: 1.3;}
-        .book-item-card p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;}
+        .book-badge { position: absolute; top: 12px; left: 12px; z-index: 2; font-size: 0.65rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 50px; text-transform: uppercase; }
+        .badge-bestseller { background: #f59e0b; color: #fff; }
+        .badge-new { background: #3b82f6; color: #fff; }
+        .badge-classic { background: var(--bronze-mid); color: #fff; }
+        .wishlist-btn { position: absolute; top: 12px; right: 12px; z-index: 2; background: var(--white); border: none; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); box-shadow: 0 2px 8px rgba(0,0,0,0.1); color: var(--text-muted); }
+        .wishlist-btn:hover, .wishlist-btn.wishlisted { color: #e76f51; }
+        .book-rating { display: flex; align-items: center; gap: 4px; margin-bottom: 0.25rem; }
         .card-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
         .card-price { font-weight: 700; color: var(--green-dark); font-size: 1.1rem; }
         .add-icon-btn { background: var(--bg-cream); color: var(--bronze-dark); border: none; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); }
         .add-icon-btn:hover { background: var(--green-dark); color: var(--white); transform: scale(1.1); }
 
-        /* Book Category */
-        .cat-wrapper { display: flex; gap: 1.5rem; overflow-x: auto; padding: 0 5% 5rem; scrollbar-width: none;}
-        .cat-wrapper::-webkit-scrollbar { display: none; }
-        .cat-item { text-align: center; cursor: pointer; transition: var(--transition); min-width: 100px;}
-        .cat-item:hover { transform: translateY(-5px); }
-        .cat-img { width: 100px; height: 120px; border-radius: 12px; overflow: hidden; margin-bottom: 0.5rem; box-shadow: var(--shadow-soft); background: var(--white); display: flex; align-items: center; justify-content: center;}
-        .cat-img img { width: 80%; height: 80%; object-fit: contain; }
-        .cat-item p { font-weight: 600; font-size: 0.85rem; color: var(--text-main);}
+        .trending-list { padding: 0 5% 3rem; display: flex; flex-direction: column; gap: 1rem; }
+        .trending-item { background: var(--white); border-radius: 14px; padding: 1rem 1.5rem; display: flex; align-items: center; gap: 1.5rem; border: 1px solid var(--border-light); box-shadow: var(--shadow-soft); transition: var(--transition); cursor: pointer; }
+        .trending-item:hover { transform: translateX(6px); border-color: var(--bronze-light); }
+        .trending-num { font-size: 2rem; font-weight: 800; color: var(--border-light); font-family: 'Playfair Display', serif; min-width: 40px; }
+        .trending-img { width: 60px; height: 80px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
 
-        /* Quote & Newsletter */
+        .botw-section { margin: 0 5% 3rem; }
+        .botw-card { background: var(--white); border-radius: 20px; border: 1px solid var(--border-light); box-shadow: var(--shadow-soft); display: flex; overflow: hidden; }
+        .botw-img { width: 200px; flex-shrink: 0; }
+        .botw-img img { width: 100%; height: 100%; object-fit: cover; }
+        .botw-content { padding: 2rem; flex: 1; }
+
+        /* Staff Picks */
+        .staff-picks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; padding: 0 5% 3rem; }
+        .staff-pick-card { background: var(--white); border-radius: 16px; overflow: hidden; border: 1px solid var(--border-light); box-shadow: var(--shadow-soft); transition: var(--transition); cursor: pointer; }
+        .staff-pick-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+        .staff-pick-card img { width: 100%; height: 160px; object-fit: cover; }
+        .staff-pick-card-body { padding: 1.2rem; }
+
+        .cat-wrapper { display: flex; gap: 2rem; overflow-x: auto; padding: 0 5% 5rem; scrollbar-width: none; }
+        .cat-item { text-align: center; cursor: pointer; transition: var(--transition); min-width: 120px; }
+        .cat-item:hover { transform: translateY(-5px); }
+        .cat-img { width: 120px; height: 140px; border-radius: 12px; overflow: hidden; margin-bottom: 0.5rem; box-shadow: var(--shadow-soft); background: var(--white); }
+        .cat-img img { width: 100%; height: 100%; object-fit: cover; }
+
         .quote-banner { margin: 2rem 5% 4rem; padding: 4rem 2rem; border-radius: 24px; background: var(--green-dark); color: #fff; text-align: center; box-shadow: 0 20px 40px rgba(27, 67, 50, 0.2); }
         .newsletter { padding: 5rem 5%; text-align: center; background: var(--white); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
-        .newsletter-form { display: flex; max-width: 500px; margin: 0 auto; gap: 10px; flex-wrap: wrap; justify-content: center;}
-        .newsletter-form input { flex: 1; min-width: 250px; padding: 1rem 1.5rem; border-radius: 50px; border: 1px solid var(--border-light); background: var(--bg-cream); color: var(--text-main); font-family: inherit; }
+        .newsletter-form { display: flex; max-width: 500px; margin: 0 auto; gap: 10px; }
+        .newsletter-form input { flex: 1; padding: 1rem 1.5rem; border-radius: 50px; border: 1px solid var(--border-light); background: var(--bg-cream); color: var(--text-main); font-family: inherit; }
 
-        /* --- BOOK DETAILS MODAL (ABOUT PAGE) --- */
-        .book-details-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(8px);
-            display: none; justify-content: center; align-items: center; z-index: 3500;
-        }
-        .book-details-overlay.show { display: flex; animation: fadeIn 0.3s ease; }
-        .book-details-card {
-            background: var(--white); width: 95%; max-width: 900px; max-height: 90vh;
-            border-radius: 24px; box-shadow: 0 25px 50px rgba(0,0,0,0.3);
-            display: flex; flex-direction: row; overflow: hidden; position: relative; border: 1px solid var(--border-light);
-        }
-        .bd-img { width: 45%; background: var(--bg-cream); position: relative; }
-        .bd-img img { width: 100%; height: 100%; object-fit: cover; }
-        .bd-content { width: 55%; padding: 3rem; display: flex; flex-direction: column; overflow-y: auto; }
-        .bd-close { position: absolute; top: 20px; right: 20px; cursor: pointer; color: var(--text-muted); transition: var(--transition); background: var(--bg-cream); border-radius: 50%; padding: 8px; display: flex; align-items: center; justify-content: center; z-index: 10;}
-        .bd-close:hover { color: #d64545; background: #fee2e2;}
-        
-        .bd-category-badge { display: inline-block; background: var(--green-light); color: var(--green-dark); padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600; margin-bottom: 1rem; width: fit-content; text-transform: uppercase; letter-spacing: 1px;}
-        .bd-title { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 0.5rem; color: var(--text-main); line-height: 1.2; }
-        .bd-author { font-size: 1.1rem; color: var(--bronze-dark); margin-bottom: 1.5rem; font-weight: 500; }
-        .bd-stats { display: flex; gap: 2rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-light); flex-wrap: wrap;}
-        .bd-stat-item { display: flex; flex-direction: column; }
-        .bd-stat-lbl { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
-        .bd-stat-val { font-size: 1rem; font-weight: 600; color: var(--text-main); }
-        .bd-desc { color: var(--text-muted); line-height: 1.8; margin-bottom: 2rem; flex: 1; font-size: 0.95rem; }
+        /* Reading Challenge */
+        .reading-challenge { background: linear-gradient(135deg, var(--green-dark), #2d6a4f); border-radius: 20px; padding: 2rem; margin-bottom: 2rem; color: #fff; }
+        .challenge-progress-bar { height: 10px; background: rgba(255,255,255,0.2); border-radius: 5px; margin-top: 1rem; overflow: hidden; }
+        .challenge-progress-fill { height: 100%; background: var(--bronze-light); border-radius: 5px; transition: width 1s ease; }
 
-        /* --- LIST STRUCTURES (Strict ordered lists) --- */
+        .reading-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .reading-stat-card { background: var(--white); border-radius: 14px; padding: 1.2rem; text-align: center; border: 1px solid var(--border-light); box-shadow: var(--shadow-soft); }
+        .reading-stat-card h3 { font-size: 1.8rem; font-weight: 700; color: var(--text-main); }
+        .reading-stat-card p { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+
+        .currently-reading { background: var(--white); border-radius: 16px; padding: 1.5rem 2rem; border: 1px solid var(--border-light); box-shadow: var(--shadow-soft); margin-bottom: 2rem; }
+        .cr-item { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.2rem; }
+        .cr-item:last-child { margin-bottom: 0; }
+        .cr-img { width: 55px; height: 75px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+        .reading-progress-bar { height: 4px; background: var(--border-light); border-radius: 2px; margin-top: 0.5rem; }
+        .reading-progress-fill { height: 100%; background: var(--green-dark); border-radius: 2px; }
+
         .data-list { background: var(--white); border-radius: 16px; padding: 2rem; box-shadow: var(--shadow-soft); border: 1px solid var(--border-light); }
         .data-list ol { list-style-type: decimal; padding-left: 20px; display: flex; flex-direction: column; gap: 1.5rem; }
-        .data-list li { padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-light); line-height: 1.6; color: var(--text-main); }
+        .data-list li { padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-light); line-height: 1.8; }
         .data-list li:last-child { border-bottom: none; padding-bottom: 0; }
         .status-overdue { color: #d64545; font-weight: 600; }
         .status-active { color: var(--green-dark); font-weight: 600; }
-
-        /* Form Inputs for Library */
-        .add-book-form { display: none; background: var(--bg-cream); padding: 1.5rem; border-radius: 12px; margin-top: 1rem; margin-bottom: 2rem; border: 1px solid var(--border-light); animation: fadeIn 0.3s ease; }
+        .add-book-form { display: none; background: var(--bg-cream); padding: 1.5rem; border-radius: 12px; margin-top: 1.5rem; margin-bottom: 2rem; border: 1px solid var(--border-light); }
         .add-book-form input, .add-book-form select { width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 8px; border: 1px solid var(--border-light); font-family: inherit; background: var(--white); color: var(--text-main); }
-        .form-row { display: flex; gap: 1rem; flex-wrap: wrap;}
-        .form-row > * { flex: 1; min-width: 150px;}
 
-        /* --- ADMIN DASHBOARD TAB --- */
-        .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
-        .stat-card { background: var(--white); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border-light); box-shadow: var(--shadow-soft); border-left: 4px solid var(--green-dark);}
-        .stat-card h4 { color: var(--text-muted); font-size: 0.9rem; font-weight: 500;}
-        .stat-card h2 { font-size: 2rem; color: var(--text-main); margin-top: 0.5rem;}
+        .category-full-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+        .category-full-card { background: var(--white); border-radius: 18px; overflow: hidden; border: 1px solid var(--border-light); box-shadow: var(--shadow-soft); cursor: pointer; transition: var(--transition); }
+        .category-full-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: var(--bronze-light); }
+        .category-full-card img { width: 100%; height: 160px; object-fit: cover; }
+        .category-full-card-body { padding: 1.2rem; }
+        .category-count-badge { display: inline-block; background: var(--green-light); color: var(--green-dark); font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.7rem; border-radius: 50px; margin-top: 0.5rem; }
 
-        /* --- AUTH MODAL --- */
+        .forum-post { background: var(--white); padding: 2rem; border-radius: 20px; border: 1px solid var(--border-light); margin-bottom: 1.5rem; transition: var(--transition); }
+        .forum-post:hover { box-shadow: var(--shadow-soft); }
+        .post-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+        .community-input-bar { background: var(--white); border-radius: 16px; padding: 1.2rem 1.5rem; border: 1px solid var(--border-light); box-shadow: var(--shadow-soft); margin-bottom: 2rem; display: flex; gap: 1rem; align-items: center; }
+        .community-input-bar input { flex: 1; border: none; background: transparent; font-family: inherit; color: var(--text-main); font-size: 0.95rem; }
+        .community-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+        .community-tab { padding: 0.5rem 1.2rem; border-radius: 50px; border: 1px solid var(--border-light); background: transparent; font-family: inherit; cursor: pointer; color: var(--text-muted); font-size: 0.85rem; transition: var(--transition); }
+        .community-tab.active, .community-tab:hover { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
+
+        .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+        .stat-card { background: var(--white); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border-light); box-shadow: var(--shadow-soft); border-left: 4px solid var(--green-dark); }
+        .admin-chart { background: var(--white); border-radius: 16px; padding: 1.5rem; border: 1px solid var(--border-light); box-shadow: var(--shadow-soft); margin-bottom: 2rem; }
+        .bar-chart { display: flex; align-items: flex-end; gap: 1rem; height: 140px; }
+        .bar-wrap { display: flex; flex-direction: column; align-items: center; flex: 1; height: 100%; justify-content: flex-end; }
+        .bar { width: 100%; border-radius: 6px 6px 0 0; background: var(--bronze-gradient); transition: height 0.8s ease; min-height: 8px; }
+        .bar-label { font-size: 0.7rem; color: var(--text-muted); margin-top: 0.4rem; }
+
         .auth-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 3000; }
-        .auth-overlay.show { display: flex; animation: fadeIn 0.3s ease; }
-        .auth-card { background: var(--white); width: 90%; max-width: 420px; padding: 2.5rem; border-radius: 24px; box-shadow: 0 25px 50px rgba(0,0,0,0.3); }
-        .auth-card h2 { margin-bottom: 1.5rem; text-align: center; font-size: 1.8rem; }
-        .form-group { margin-bottom: 1.2rem; }
-        .form-group label { display: block; margin-bottom: 0.4rem; font-size: 0.9rem; font-weight: 500; color: var(--text-muted); }
+        .auth-overlay.show { display: flex; }
+        .auth-card { background: var(--white); width: 90%; max-width: 420px; padding: 3rem; border-radius: 24px; box-shadow: 0 25px 50px rgba(0,0,0,0.3); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 500; color: var(--text-muted); }
         .form-group input { width: 100%; padding: 0.8rem 1rem; border-radius: 10px; border: 1px solid var(--border-light); background: var(--bg-cream); color: var(--text-main); font-family: inherit; }
-        .auth-toggle { text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted); cursor: pointer;}
-        .auth-toggle span { color: var(--green-dark); font-weight: 600; }
+        .auth-toggle { text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted); cursor: pointer; }
 
-        /* --- CART DRAWER --- */
-        .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); display: none; z-index: 2000; opacity: 0; transition: opacity 0.3s ease; }
-        .cart-overlay.show { opacity: 1; }
+        .book-details-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 3500; }
+        .book-details-overlay.show { display: flex; }
+        .book-details-card { background: var(--white); width: 90%; max-width: 900px; max-height: 90vh; border-radius: 24px; box-shadow: 0 25px 50px rgba(0,0,0,0.3); display: flex; overflow: hidden; position: relative; border: 1px solid var(--border-light); }
+        .bd-img { width: 45%; background: var(--bg-cream); }
+        .bd-img img { width: 100%; height: 100%; object-fit: cover; }
+        .bd-content { width: 55%; padding: 3rem; display: flex; flex-direction: column; overflow-y: auto; }
+        .bd-close { position: absolute; top: 20px; right: 20px; cursor: pointer; color: var(--text-muted); background: var(--bg-cream); border-radius: 50%; padding: 8px; display: flex; align-items: center; justify-content: center; z-index: 10; }
+        .bd-close:hover { color: #d64545; background: #fee2e2; }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); display: none; z-index: 2000; opacity: 0; transition: opacity 0.3s ease; }
+        .modal-overlay.show { opacity: 1; }
         .cart-drawer { position: fixed; top: 0; right: -450px; width: 100%; max-width: 450px; height: 100vh; background: var(--white); box-shadow: -10px 0 40px rgba(0,0,0,0.1); z-index: 2001; transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; border-left: 1px solid var(--border-light); }
         .cart-drawer.open { right: 0; }
-        .cart-header { padding: 1.5rem 2rem; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; }
-        .cart-body { flex: 1; padding: 2rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; }
-        .cart-item { display: flex; gap: 1rem; background: var(--bg-cream); padding: 1rem; border-radius: 12px; align-items: center; border: 1px solid var(--border-light);}
-        .cart-item img { width: 50px; height: 75px; border-radius: 6px; object-fit: cover; }
-        .cart-item-info { flex: 1; }
-        .cart-footer { padding: 1.5rem 2rem; border-top: 1px solid var(--border-light); background: var(--bg-cream); }
-        .cart-total { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 600; margin-bottom: 1rem;}
+        .cart-header { padding: 2rem; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; }
+        .cart-tabs-row { display: flex; gap: 0.5rem; padding: 1rem 2rem 0; }
+        .cart-tab { flex: 1; padding: 0.5rem; border-radius: 8px; border: 1px solid var(--border-light); background: transparent; font-family: inherit; cursor: pointer; font-size: 0.85rem; color: var(--text-muted); transition: var(--transition); }
+        .cart-tab.active { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
+        .cart-body { flex: 1; padding: 2rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1.5rem; }
+        .cart-item { display: flex; gap: 1rem; background: var(--bg-cream); padding: 1rem; border-radius: 12px; align-items: center; border: 1px solid var(--border-light); }
+        .cart-item img { width: 60px; height: 85px; border-radius: 6px; object-fit: cover; }
+        .cart-footer { padding: 2rem; border-top: 1px solid var(--border-light); background: var(--bg-cream); }
+        .cart-total { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 600; margin-bottom: 1.5rem; }
 
-        /* FOOTER, TOAST, COMMUNITY */
-        footer { background: var(--white); padding: 4rem 5% 2rem; margin-top: auto; position: relative; z-index: 1;}
-        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
-        .footer-bottom-logo { font-size: clamp(2.5rem, 10vw, 8rem); color: var(--border-light); text-align: center; margin-top: 3rem; user-select: none; letter-spacing: -2px; }
-        
-        .forum-post { background: var(--white); padding: 1.5rem; border-radius: 20px; border: 1px solid var(--border-light); margin-bottom: 1.5rem; transition: var(--transition); }
-        .post-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+        footer { background: var(--white); padding: 6rem 5% 2rem; margin-top: auto; position: relative; z-index: 1; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; }
+        .footer-bottom-logo { font-size: clamp(3rem, 15vw, 12rem); color: var(--border-light); text-align: center; margin-top: 4rem; user-select: none; letter-spacing: -2px; }
 
-        .toast-container { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 5000; width: 90%; max-width: 400px;}
-        .toast { background: var(--text-main); color: var(--bg-cream); padding: 1rem 1.5rem; border-radius: 50px; font-weight: 500; font-size: 0.9rem; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); animation: slideUp 0.3s ease forwards, fadeOut 0.3s ease 2.7s forwards; }
+        .toast-container { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 5000; }
+        .toast { background: var(--text-main); color: var(--bg-cream); padding: 1rem 2rem; border-radius: 50px; font-weight: 500; font-size: 0.95rem; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); animation: slideUp 0.3s ease forwards, fadeOut 0.3s ease 2.7s forwards; white-space: nowrap; }
 
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
 
-        /* --- RESPONSIVE OPTIMIZATIONS (DESKTOP & MOBILE) --- */
-        @media (max-width: 992px) {
+        @media (max-width: 900px) {
             .sidebar { transform: translateX(-100%); padding: 2rem 1rem; }
             .sidebar.open { transform: translateX(0); box-shadow: var(--shadow); }
             .main-content { margin-left: 0; padding-bottom: 70px; }
-            #mobile-menu-btn { display: block !important; margin-right: 10px; z-index: 901; }
-            .header-left h1 { margin-bottom: 0.5rem; }
-            .image-search-bar { width: 100%; margin-top: 0.5rem;}
-            .header-tools { width: 100%; justify-content: flex-end; margin-top: 1rem; }
-            header { flex-direction: column; align-items: stretch; padding: 1.5rem 5%; }
-            .top-bg-curve { height: 460px; border-bottom-left-radius: 40px; border-bottom-right-radius: 40px;}
-            .tab-container { padding: 2rem 5%; }
-        }
-
-        @media (max-width: 768px) {
-            /* Hero Gallery Adjustments */
-            .book-gallery { height: 300px; }
-            .book-card { width: 140px; height: 200px; }
-            .b1 { transform: rotate(-12deg) translateX(-100px); }
-            .b2 { transform: rotate(-5deg) translateX(-30px); }
-            .b3 { transform: rotate(5deg) translateX(30px); }
-            .b4 { transform: rotate(12deg) translateX(100px); }
-            
+            #mobile-menu-btn { display: block !important; margin-right: 15px; cursor: pointer; z-index: 901; }
+            header { flex-direction: column; gap: 1.5rem; }
+            .header-tools { margin-left: 0; width: 100%; justify-content: space-between; }
             .footer-grid { grid-template-columns: 1fr; text-align: center; }
             .cart-drawer { max-width: 100%; right: -100%; }
-            
-            /* Book Details Modal Mobile Fixes */
-            .book-details-card { flex-direction: column; overflow-y: auto; max-height: 95vh; }
-            .bd-img { width: 100%; height: 280px; flex-shrink: 0; }
-            .bd-content { width: 100%; padding: 1.5rem; }
-            .bd-close { top: 10px; right: 10px; background: rgba(255,255,255,0.8); backdrop-filter: blur(5px); }
-            
-            /* Admin Panel / Auth Adjustments */
-            .admin-stats { grid-template-columns: 1fr 1fr; }
-            .auth-card { padding: 2rem; width: 95%; }
-            .image-search-bar select { padding: 0.5rem; font-size: 0.85rem; max-width: 100px; text-overflow: ellipsis; }
-            .image-search-bar input { padding: 0.5rem; font-size: 0.9rem;}
-        }
-
-        @media (max-width: 480px) {
-            .book-gallery { height: 260px; }
-            .book-card { width: 120px; height: 170px; border-width: 2px;}
-            .b1 { transform: rotate(-12deg) translateX(-70px); }
-            .b2 { transform: rotate(-5deg) translateX(-20px); }
-            .b3 { transform: rotate(5deg) translateX(20px); }
-            .b4 { transform: rotate(12deg) translateX(70px); }
-            
-            .admin-stats { grid-template-columns: 1fr; }
-            .header-left h1 { font-size: 1.8rem; }
-            .user-profile-header span { display: none; /* Hide username text on tiny screens */ }
-            .data-list { padding: 1.5rem 1rem; }
+            .book-details-card { flex-direction: column; max-height: 90vh; overflow-y: auto; }
+            .bd-img { width: 100%; height: 250px; }
+            .bd-content { width: 100%; padding: 2rem; }
+            .botw-card { flex-direction: column; }
+            .botw-img { width: 100%; height: 200px; }
+            .promo-tile { height: 200px; }
         }
     </style>
-</head>
-<body>
-
-    <!-- AUTHENTICATION OVERLAY (Simulating Secure Java Login) -->
-    <div class="auth-overlay" id="authOverlay">
-        <div class="auth-card">
-            <h2 id="authTitle" class="serif">Welcome Back</h2>
-            <form id="authForm" onsubmit="handleAuth(event)">
-                <div class="form-group" id="nameGroup" style="display: none;">
-                    <label>Full Name</label>
-                    <input type="text" id="authName" placeholder="John Doe">
-                </div>
-                <div class="form-group">
-                    <label>Email Address</label>
-                    <input type="email" id="authEmail" placeholder="user@unitylibrary.com" required>
-                </div>
-                <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" id="authPassword" placeholder="••••••••" required>
-                </div>
-                <button type="submit" class="btn-dark" style="width: 100%; padding: 1rem; border-radius: 12px; margin-top: 0.5rem;" id="authBtn">Log In</button>
-                <div class="auth-toggle" onclick="toggleAuthMode()">
-                    <span id="authToggleText">Don't have an account? Sign up</span>
-                </div>
-            </form>
-        </div>
+  <script src="/_sdk/935a53bc2e11fb8d.data_sdk.js" type="text/javascript" integrity="sha512-qr2oyPnEys1WebcOABaRh6hG77r5PWpqeWW6JTKbRJqly/INsfBi31CVNlTmHqjgeLpkVmmHZJUdxSx/32tOFQ=="></script>
+  <script src="/_sdk/7831c9b82769a23f.resizing_sdk.js" type="text/javascript" integrity="sha512-8T/qhF3yB5dtqHof6yvY2492zFsme1nYV1+FuXfYvPz63uo2L30fnKiOabmH0Sl3qhplMLgxjytDR8IvycRwKQ=="></script>
+ </head>
+ <body data-template-id="__page-root"><!-- AUTH MODAL -->
+  <div class="auth-overlay" id="authOverlay">
+   <div class="auth-card">
+    <h2 id="authTitle" class="serif canva-text" data-template-id="auth-title"></h2>
+    <form id="authForm" onsubmit="handleAuth(event)">
+     <div class="form-group" id="nameGroup" style="display:none;"><label data-template-id="auth-name-label" class="canva-text">Full Name</label> <input type="text" id="authName" placeholder="John Doe">
+     </div>
+     <div class="form-group"><label data-template-id="auth-email-label" class="canva-text">Email Address</label> <input type="email" id="authEmail" placeholder="user@unitylibrary.com" required>
+     </div>
+     <div class="form-group"><label data-template-id="auth-password-label" class="canva-text">Password</label> <input type="password" id="authPassword" placeholder="••••••••" required>
+     </div><button type="submit" class="btn-dark canva-button" style="width:100%; padding:1rem; border-radius:12px; margin-top:1rem;" data-template-id="auth-btn"></button>
+     <div class="auth-toggle" onclick="toggleAuthMode()"><span data-template-id="auth-toggle-text" class="canva-text"></span>
+     </div>
+    </form>
+   </div>
+  </div><!-- BOOK DETAILS MODAL -->
+  <div class="book-details-overlay" id="bookDetailsOverlay">
+   <div class="book-details-card">
+    <div class="bd-close" onclick="closeBookDetails()">
+     <i data-lucide="x"></i>
     </div>
-
-    <!-- BOOK DETAILS MODAL (About Page) -->
-    <div class="book-details-overlay" id="bookDetailsOverlay">
-        <div class="book-details-card">
-            <div class="bd-close" onclick="closeBookDetails()"><i data-lucide="x"></i></div>
-            <div class="bd-img"><img id="bdImg" src="" alt="Book Cover"></div>
-            <div class="bd-content">
-                <span class="bd-category-badge" id="bdCategory">Category</span>
-                <h2 class="serif bd-title" id="bdTitle">Book Title</h2>
-                <p class="bd-author" id="bdAuthor">Author Name</p>
-                
-                <div class="bd-stats">
-                    <div class="bd-stat-item">
-                        <span class="bd-stat-lbl">Published</span>
-                        <span class="bd-stat-val" id="bdYear">2021</span>
-                    </div>
-                    <div class="bd-stat-item">
-                        <span class="bd-stat-lbl">Pages</span>
-                        <span class="bd-stat-val" id="bdPages">300</span>
-                    </div>
-                    <div class="bd-stat-item">
-                        <span class="bd-stat-lbl">Rating</span>
-                        <span class="bd-stat-val" style="color: #f59e0b; display: flex; align-items:center; gap: 3px;"><i data-lucide="star" style="width:14px; fill:currentColor;"></i> 4.8</span>
-                    </div>
-                </div>
-
-                <p class="bd-desc" id="bdDesc">Book description goes here.</p>
-                
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; border-top: 1px solid var(--border-light); padding-top: 1.5rem; flex-wrap: wrap; gap: 1rem;">
-                    <span style="font-size: 1.8rem; font-weight: 700; color: var(--green-dark);" id="bdPrice">$0.00</span>
-                    <button class="btn-dark" id="bdAddBtn" style="padding: 0.8rem 2rem; display: flex; align-items: center;"><i data-lucide="shopping-bag" style="width:18px; margin-right:8px;"></i> Add to Cart</button>
-                </div>
-            </div>
-        </div>
+    <div class="bd-img">
+     <img id="bdImg" alt="Book Cover">
     </div>
-
-    <!-- MOBILE SIDEBAR OVERLAY -->
-    <div class="sidebar-overlay" id="sidebarOverlay" onclick="document.getElementById('sidebar').classList.remove('open'); this.classList.remove('show');"></div>
-
-    <!-- SIDEBAR -->
-    <nav class="sidebar" id="sidebar">
-        <div class="logo-container" onclick="switchTab('tab-home')">
-            <h3 class="serif">Unity Library</h3>
-        </div>
-        
-        <div class="nav-links">
-            <div class="menu-label">Menu</div>
-            <div class="nav-item active" data-target="tab-home"><div style="background:#e76f51; width:24px; height:24px; border-radius:8px; display:flex; justify-content:center; align-items:center;"><i data-lucide="home" style="color:white; width:14px;"></i></div> <span>Discover</span></div>
-            <div class="nav-item" data-target="tab-category"><i data-lucide="layout-grid"></i> <span>Category</span></div>
-            <div class="nav-item" data-target="tab-library"><i data-lucide="bookmark"></i> <span>My Library</span></div>
-            <div class="nav-item" data-target="tab-community"><i data-lucide="users"></i> <span>Community</span></div>
-            <div class="nav-item" onclick="openCart()">
-                <i data-lucide="heart"></i> <span>Favorite & Cart</span>
-                <span class="cart-badge" id="cartBadge">0</span>
-            </div>
-            
-            <div class="menu-label" style="margin-top: 1rem;">Settings & Admin</div>
-            <div class="nav-item" data-target="tab-admin" id="nav-admin" style="display:none;"><i data-lucide="shield"></i> <span>Admin Panel</span></div>
-            <div class="nav-item" data-target="tab-settings"><i data-lucide="settings"></i> <span>Settings</span></div>
-            <div class="nav-item" onclick="logout()"><i data-lucide="log-out"></i> <span>Log out</span></div>
-        </div>
-
-        <div class="sidebar-card">
-            <div class="card-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
-            </div>
-            <h4 class="serif">BOOK LIBRARY</h4>
-            <p>E-Corner Kiosk</p>
-        </div>
-    </nav>
-
-    <div class="main-content">
-        <div class="top-bg-curve"></div>
-        
-        <header id="main-header">
-            <div class="header-left">
-                <div class="header-title-row">
-                    <i data-lucide="menu" id="mobile-menu-btn" onclick="toggleMobileMenu()"></i>
-                    <h1 id="dynamic-title" class="serif">Discover</h1>
-                </div>
-                <!-- Advanced Image Search Bar -->
-                <div class="image-search-bar">
-                    <select>
-                        <option>All Categories</option>
-                        <option>Business</option>
-                        <option>Design</option>
-                        <option>Fiction</option>
-                    </select>
-                    <i data-lucide="search" style="margin-left: 5px; color: var(--text-muted); width: 18px; flex-shrink: 0;"></i>
-                    <input type="text" placeholder="find the book you like....">
-                    <button class="btn-dark" style="padding: 0.5rem 1rem;">Search</button>
-                </div>
-            </div>
-
-            <div class="header-tools">
-                <div class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">
-                    <i data-lucide="moon" id="themeIcon"></i>
-                </div>
-                <div class="user-profile-header" onclick="switchTab('tab-settings')" title="Account Settings">
-                    <img src="https://ui-avatars.com/api/?name=User&background=1b4332&color=fff" id="header-avatar" alt="Profile">
-                    <span id="header-username">Guest</span>
-                    <i data-lucide="chevron-down" style="width: 14px; color: var(--text-muted);"></i>
-                </div>
-            </div>
-        </header>
-
-        <!-- ================= TAB 1: HOME (DISCOVER) ================= -->
-        <div id="tab-home" class="tab-content active">
-            
-            <section class="hero reveal">
-                <h2 class="serif" style="display:none;">Welcome</h2> <!-- SEO/Structure -->
-                <div class="book-gallery">
-                    <div class="book-card b1"><img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=400" alt="Book"></div>
-                    <div class="book-card b2"><img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=400" alt="Book"></div>
-                    <div class="book-card b3"><img src="https://images.unsplash.com/photo-1629992101753-56d196c8aced?auto=format&fit=crop&q=80&w=400" alt="Book"></div>
-                    <div class="book-card b4"><img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80&w=400" alt="Book"></div>
-                </div>
-            </section>
-
-            <div class="section-header reveal" style="margin-top: 1rem;">
-                <h2 class="serif">Book Recommendation</h2>
-                <button class="view-all-btn">View all ></button>
-            </div>
-
-            <section class="book-rec-wrapper reveal" id="recommendation-carousel">
-                <!-- Javascript Data Populated Here -->
-            </section>
-
-            <div class="section-header reveal">
-                <h2 class="serif">Browse Collection</h2>
-                <button class="view-all-btn"><i data-lucide="sliders-horizontal" style="width:14px; vertical-align:middle;"></i> Filter</button>
-            </div>
-
-            <section class="collection-grid reveal" id="collection-grid">
-                <!-- Javascript Full Data Populated Here -->
-            </section>
-
-            <div class="section-header reveal">
-                <h2 class="serif">Browse by Category</h2>
-            </div>
-
-            <section class="cat-wrapper reveal">
-                <div class="cat-item">
-                    <div class="cat-img"><img src="https://images.unsplash.com/photo-1592496431122-2349e0fbc666?auto=format&fit=crop&q=80&w=200" alt="Finance"></div>
-                    <p>Finance</p>
-                </div>
-                <div class="cat-item">
-                    <div class="cat-img"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=80&w=200" alt="Design"></div>
-                    <p>Design</p>
-                </div>
-                <div class="cat-item">
-                    <div class="cat-img"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=200" alt="Business"></div>
-                    <p>Business</p>
-                </div>
-                <div class="cat-item">
-                    <div class="cat-img"><img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80&w=200" alt="Self Help"></div>
-                    <p>Self Help</p>
-                </div>
-                <div class="cat-item">
-                    <div class="cat-img"><img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=200" alt="Fiction"></div>
-                    <p>Fiction</p>
-                </div>
-            </section>
-
-            <section class="quote-banner reveal">
-                <h1 class="serif" style="color: white; margin-bottom: 1rem; line-height: 1.3;">"A reader lives a thousand lives before he dies. The man who never reads lives only one."</h1>
-                <p style="color: white; font-weight: 500; text-transform: uppercase; letter-spacing: 1px;">— George R.R. Martin</p>
-            </section>
-
-            <section class="newsletter reveal">
-                <h2 class="serif" style="font-size: 2rem; margin-bottom: 0.5rem;">Join our Newsletter</h2>
-                <p style="color: var(--text-muted); margin-bottom: 2rem;">Get the latest releases directly to your inbox.</p>
-                <div class="newsletter-form">
-                    <input type="email" placeholder="Your email address" id="newsletter-input">
-                    <button class="btn-bronze" onclick="subscribeNewsletter()">Subscribe</button>
-                </div>
-            </section>
-        </div>
-
-        <!-- ================= TAB 2: LIBRARY ================= -->
-        <div id="tab-library" class="tab-content">
-            <div class="tab-container">
-                <div class="data-list reveal">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
-                        <h2 class="serif">My Borrowed Books</h2>
-                        <button class="btn-dark" onclick="toggleAddBookForm()">+ Add Book</button>
-                    </div>
-                    
-                    <div class="add-book-form" id="addBookForm">
-                        <h4 class="serif" style="margin-bottom: 1rem;">Add a Previously Borrowed Book</h4>
-                        <input type="text" id="newBookTitle" placeholder="Enter Book Title">
-                        <div class="form-row">
-                            <input type="date" id="newBookDate">
-                            <select id="newBookStatus">
-                                <option value="Returned">Returned</option>
-                                <option value="Active">Active</option>
-                            </select>
-                        </div>
-                        <div style="display: flex; gap: 1rem; margin-top: 0.5rem; flex-wrap: wrap;">
-                            <button class="btn-bronze" onclick="submitNewBook()" style="flex:1;">Save Record</button>
-                            <button class="btn-outline" onclick="toggleAddBookForm()" style="flex:1;">Cancel</button>
-                        </div>
-                    </div>
-
-                    <ol id="library-list">
-                        <!-- Populated by JS -->
-                    </ol>
-                </div>
-            </div>
-        </div>
-        
-        <!-- ================= TAB: CATEGORY ================= -->
-        <div id="tab-category" class="tab-content">
-            <div class="tab-container">
-                <h2 class="serif" style="margin-bottom: 1rem;">All Categories</h2>
-                <p style="color: var(--text-muted);">Explore our diverse catalog by genre.</p>
-            </div>
-        </div>
-
-        <!-- ================= TAB 3: COMMUNITY ================= -->
-        <div id="tab-community" class="tab-content">
-            <div class="tab-container">
-                <h2 class="serif" style="margin-bottom: 2rem;">Discussions</h2>
-                <div class="forum-post reveal">
-                    <div class="post-header">
-                        <img src="https://ui-avatars.com/api/?name=Marcus&background=bfa58a&color=fff" style="width:40px; border-radius:50%;" alt="User">
-                        <div>
-                            <h4 style="margin: 0; line-height: 1;">Marcus Thorne</h4>
-                            <span style="font-size: 0.75rem; color: var(--text-muted);">2 hours ago</span>
-                        </div>
-                    </div>
-                    <p style="font-size: 0.95rem;">Just finished reading <strong>The Psychology of Money</strong>. The lessons on compounding are completely unexpected! Has anyone else read the final chapter yet?</p>
-                    <div style="margin-top: 1rem; color: var(--bronze-dark); display: flex; gap: 1.5rem; cursor: pointer;">
-                        <span style="display:flex; align-items:center; gap:5px;"><i data-lucide="heart" style="width:16px;"></i> 24</span>
-                        <span style="display:flex; align-items:center; gap:5px;"><i data-lucide="message-square" style="width:16px;"></i> 5 Replies</span>
-                    </div>
-                </div>
-                
-                <div class="forum-post reveal">
-                    <div class="post-header">
-                        <img src="https://ui-avatars.com/api/?name=Elena&background=1b4332&color=fff" style="width:40px; border-radius:50%;" alt="User">
-                        <div>
-                            <h4 style="margin: 0; line-height: 1;">Elena Rostova</h4>
-                            <span style="font-size: 0.75rem; color: var(--text-muted);">5 hours ago</span>
-                        </div>
-                    </div>
-                    <p style="font-size: 0.95rem;">Looking for recommendations on clean architecture and design patterns. I loved Robert C. Martin's work. What should I pick up next?</p>
-                    <div style="margin-top: 1rem; color: var(--bronze-dark); display: flex; gap: 1.5rem; cursor: pointer;">
-                        <span style="display:flex; align-items:center; gap:5px;"><i data-lucide="heart" style="width:16px;"></i> 12</span>
-                        <span style="display:flex; align-items:center; gap:5px;"><i data-lucide="message-square" style="width:16px;"></i> 18 Replies</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= TAB 4: ADMIN DASHBOARD ================= -->
-        <div id="tab-admin" class="tab-content">
-            <div class="tab-container" style="padding-top: 2rem;">
-                <div style="display:flex; justify-content: space-between; margin-bottom: 2rem; align-items:center; flex-wrap: wrap; gap: 1rem;">
-                    <h2 class="serif">Live Database Overview</h2>
-                    <button class="btn-dark" onclick="syncSheets()"><i data-lucide="refresh-cw" style="width:16px; margin-right:5px; vertical-align:middle;"></i> Sync Sheets</button>
-                </div>
-                
-                <div class="admin-stats reveal">
-                    <div class="stat-card"><h4>Total Inventory</h4><h2>1,248</h2></div>
-                    <div class="stat-card"><h4>Active Borrows</h4><h2>342</h2></div>
-                    <div class="stat-card"><h4>Overdue</h4><h2 style="color: #d64545;">18</h2></div>
-                    <div class="stat-card"><h4>Registered Users</h4><h2>892</h2></div>
-                </div>
-
-                <div class="data-list reveal">
-                    <h3 class="serif" style="margin-bottom: 1.5rem;">Recent Borrowing History</h3>
-                    <ol id="admin-list-body">
-                        <!-- Javascript Data -->
-                    </ol>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= TAB 5: SETTINGS ================= -->
-        <div id="tab-settings" class="tab-content">
-            <div class="tab-container">
-                <div class="settings-card reveal" style="background: var(--white); padding: 2.5rem; border-radius: 20px; border: 1px solid var(--border-light); max-width: 600px; margin: 0 auto;">
-                    <h2 class="serif" style="margin-bottom: 1.5rem;">Profile Settings</h2>
-                    <div class="form-group" style="margin-bottom: 1.5rem;">
-                        <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Display Name</label>
-                        <input type="text" id="settingsName" placeholder="Enter your name" style="width:100%; padding:1rem; border-radius:10px; border:1px solid var(--border-light); background:var(--bg-cream); font-family:inherit; color: var(--text-main);">
-                    </div>
-                    <button class="btn-bronze" style="width: 100%;" onclick="saveSettings()">Save Changes</button>
-                </div>
-            </div>
-        </div>
-
-        <footer>
-            <div class="footer-grid">
-                <div>
-                    <h3 class="serif" style="font-size: 1.8rem; margin-bottom: 1rem;">Let's connect <i data-lucide="external-link" style="width: 20px;"></i></h3>
-                    <p style="color: var(--text-muted); font-size: 0.95rem;">Unity Library E-Corner. Bringing physical reading to the digital era.</p>
-                </div>
-                <div>
-                    <h4 style="margin-bottom: 1rem; color: var(--text-muted); text-transform: uppercase; font-size: 0.85rem;">Website</h4>
-                    <p style="cursor: pointer; margin-bottom: 0.5rem;" onclick="switchTab('tab-home')">Home</p>
-                    <p style="cursor: pointer; margin-bottom: 0.5rem;" onclick="switchTab('tab-library')">Library</p>
-                    <p style="cursor: pointer; margin-bottom: 0.5rem;" onclick="switchTab('tab-community')">Community</p>
-                </div>
-                <div>
-                    <h4 style="margin-bottom: 1rem; color: var(--text-muted); text-transform: uppercase; font-size: 0.85rem;">Legal</h4>
-                    <p style="cursor: pointer; margin-bottom: 0.5rem;">Privacy Policy</p>
-                    <p style="cursor: pointer; margin-bottom: 0.5rem;">Terms of Service</p>
-                    <p style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-muted);">© 2026 Unity Library</p>
-                </div>
-            </div>
-            <div class="footer-bottom-logo serif">Unity Library</div>
-        </footer>
+    <div class="bd-content"><span class="bd-category-badge" id="bdCategory" style="display:inline-block; background:var(--green-light); color:var(--green-dark); padding:0.4rem 1rem; border-radius:50px; font-size:0.8rem; font-weight:600; margin-bottom:1rem; text-transform:uppercase; letter-spacing:1px;">Category</span>
+     <h2 class="serif" id="bdTitle" style="font-size:2.2rem; margin-bottom:0.5rem; line-height:1.2;"></h2>
+     <p id="bdAuthor" style="font-size:1.2rem; color:var(--bronze-dark); margin-bottom:1.5rem; font-weight:500;"></p>
+     <div style="display:flex; gap:2rem; margin-bottom:1.5rem; padding-bottom:1.5rem; border-bottom:1px solid var(--border-light);">
+      <div>
+       <span style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Published</span><br><span id="bdYear" style="font-weight:600;"></span>
+      </div>
+      <div>
+       <span style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Pages</span><br><span id="bdPages" style="font-weight:600;"></span>
+      </div>
+      <div>
+       <span style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Rating</span><br><span id="bdRating" style="font-weight:600; color:#f59e0b;"></span>
+      </div>
+     </div>
+     <p id="bdDesc" style="color:var(--text-muted); line-height:1.8; margin-bottom:2rem; flex:1; font-size:0.95rem;"></p>
+     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; border-top:1px solid var(--border-light); padding-top:1.5rem;"><span id="bdPrice" style="font-size:1.8rem; font-weight:700; color:var(--green-dark);"></span>
+      <div style="display:flex; gap:0.75rem;"><button class="btn-outline" id="bdWishlistBtn" style="padding:0.8rem 1.2rem;"><i data-lucide="heart" style="width:18px; vertical-align:middle;"></i></button> <button class="btn-dark" id="bdAddBtn" style="padding:0.8rem 2rem;"><i data-lucide="shopping-bag" style="width:18px; margin-right:8px; vertical-align:middle;"></i> Add to Cart</button>
+      </div>
+     </div>
     </div>
-
-    <!-- --- CART DRAWER --- -->
-    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
-    <div class="cart-drawer" id="cartDrawer">
-        <div class="cart-header">
-            <h3 class="serif" style="margin: 0; font-size: 1.3rem;">Your Cart</h3>
-            <div onclick="closeCart()" style="cursor:pointer; color:var(--text-muted); transition: var(--transition);"><i data-lucide="x"></i></div>
-        </div>
-        <div class="cart-body" id="cartBody">
-            <p style="text-align:center; color:var(--text-muted); margin-top:2rem;">Your cart is currently empty.</p>
-        </div>
-        <div class="cart-footer">
-            <div class="cart-total"><span>Total:</span><span id="cartTotal">$0.00</span></div>
-            <button class="btn-dark" style="width: 100%; justify-content: center; padding: 1rem;" onclick="showToast('Proceeding to checkout...', 'credit-card')">Checkout</button>
-        </div>
+   </div>
+  </div><!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+   <div class="logo-container" onclick="switchTab('tab-home')">
+    <h3 class="serif canva-text" data-template-id="sidebar-logo"></h3>
+   </div>
+   <div class="nav-links">
+    <div class="menu-label canva-text" data-template-id="nav-label-menu">
+     Menu
     </div>
-
-    <div class="toast-container" id="toastBox"></div>
-
-    <script>
-        // 1. Icons Init
+    <div class="nav-item active" data-target="tab-home">
+     <div style="background:#e76f51; width:24px; height:24px; border-radius:8px; display:flex; justify-content:center; align-items:center;">
+      <i data-lucide="home" style="color:white; width:14px;"></i>
+     </div><span data-template-id="nav-discover" class="canva-text"></span>
+    </div>
+    <div class="nav-item" data-target="tab-category">
+     <i data-lucide="layout-grid"></i> <span data-template-id="nav-category" class="canva-text"></span>
+    </div>
+    <div class="nav-item" data-target="tab-library">
+     <i data-lucide="bookmark"></i> <span data-template-id="nav-library" class="canva-text"></span>
+    </div>
+    <div class="nav-item" data-target="tab-community">
+     <i data-lucide="users"></i> <span data-template-id="nav-community" class="canva-text"></span>
+    </div>
+    <div class="nav-item" onclick="openCart()">
+     <i data-lucide="heart"></i> <span data-template-id="nav-cart" class="canva-text"></span> <span class="cart-badge" id="cartBadge">0</span>
+    </div>
+    <div class="menu-label canva-text" data-template-id="nav-label-settings" style="margin-top:1.5rem;">
+     Settings &amp; Admin
+    </div>
+    <div class="nav-item" data-target="tab-admin" id="nav-admin" style="display:none;">
+     <i data-lucide="shield"></i> <span data-template-id="nav-admin-label" class="canva-text"></span>
+    </div>
+    <div class="nav-item" data-target="tab-settings">
+     <i data-lucide="settings"></i> <span data-template-id="nav-settings" class="canva-text"></span>
+    </div>
+    <div class="nav-item" onclick="logout()">
+     <i data-lucide="log-out"></i> <span data-template-id="nav-logout" class="canva-text"></span>
+    </div>
+   </div>
+   <div class="sidebar-card">
+    <h4 class="serif canva-text" data-template-id="sidebar-card-title"></h4>
+    <p data-template-id="sidebar-card-subtitle" class="canva-text"></p>
+   </div>
+  </nav><!-- MAIN -->
+  <div class="main-content">
+   <div class="top-bg-curve"></div>
+   <header>
+    <div class="header-left">
+     <div style="display:flex; align-items:center;"><i data-lucide="menu" id="mobile-menu-btn" style="display:none;" onclick="document.getElementById('sidebar').classList.toggle('open')"></i>
+      <h1 id="dynamic-title" class="serif canva-text" data-template-id="page-title"></h1>
+     </div>
+     <div class="image-search-bar"><select id="searchCategory"><option>All Categories</option><option>Business</option><option>Design</option><option>Fiction</option><option>Finance</option><option>Self-Help</option><option>Psychology</option><option>History</option></select> <i data-lucide="search" style="margin-left:10px; color:var(--text-muted); width:18px;"></i> <input type="text" id="searchInput" placeholder="find the book you like...."> <button class="btn-dark canva-button" onclick="doSearch()" data-template-id="search-btn"></button>
+     </div>
+    </div>
+    <div class="header-tools">
+     <div class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">
+      <i data-lucide="moon" id="themeIcon"></i>
+     </div>
+     <div class="user-profile-header" onclick="switchTab('tab-settings')"><img id="header-avatar" alt="Profile"> <span id="header-username" data-template-id="header-username-text" class="canva-text"></span> <i data-lucide="chevron-down" style="width:14px; color:var(--text-muted);"></i>
+     </div>
+     <div style="color:var(--text-muted); cursor:pointer;">
+      <i data-lucide="bell"></i>
+     </div>
+    </div>
+   </header><!-- HOME TAB -->
+   <div id="tab-home" class="tab-content active"><!-- Promo Carousel -->
+    <div class="promo-carousel-wrapper reveal" id="promoCarousel">
+     <div class="promo-carousel-track" id="promoTrack">
+      <div class="promo-tile"><img data-template-id="promo-img-1" class="canva-image" loading="lazy">
+       <div class="promo-tile-overlay"></div>
+       <div class="promo-tile-content"><span class="badge" data-template-id="promo-badge-1"></span>
+        <h2 class="serif canva-text" data-template-id="promo-title-1"></h2>
+        <p data-template-id="promo-subtitle-1" class="canva-text"></p>
+       </div>
+      </div>
+      <div class="promo-tile"><img data-template-id="promo-img-2" class="canva-image" loading="lazy">
+       <div class="promo-tile-overlay"></div>
+       <div class="promo-tile-content"><span class="badge" data-template-id="promo-badge-2"></span>
+        <h2 class="serif canva-text" data-template-id="promo-title-2"></h2>
+        <p data-template-id="promo-subtitle-2" class="canva-text"></p>
+       </div>
+      </div>
+      <div class="promo-tile"><img data-template-id="promo-img-3" class="canva-image" loading="lazy">
+       <div class="promo-tile-overlay"></div>
+       <div class="promo-tile-content"><span class="badge" data-template-id="promo-badge-3"></span>
+        <h2 class="serif canva-text" data-template-id="promo-title-3"></h2>
+        <p data-template-id="promo-subtitle-3" class="canva-text"></p>
+       </div>
+      </div>
+      <div class="promo-tile"><img data-template-id="promo-img-4" class="canva-image" loading="lazy">
+       <div class="promo-tile-overlay"></div>
+       <div class="promo-tile-content"><span class="badge" data-template-id="promo-badge-4"></span>
+        <h2 class="serif canva-text" data-template-id="promo-title-4"></h2>
+        <p data-template-id="promo-subtitle-4" class="canva-text"></p>
+       </div>
+      </div>
+     </div>
+     <div class="promo-dots" id="promoDots"></div>
+    </div><!-- Filter Pills -->
+    <div class="filter-pills reveal"><button class="filter-pill active" onclick="filterBooks(this,'all')">All Books</button> <button class="filter-pill" onclick="filterBooks(this,'Finance')">Finance</button> <button class="filter-pill" onclick="filterBooks(this,'Business')">Business</button> <button class="filter-pill" onclick="filterBooks(this,'Self-Help')">Self-Help</button> <button class="filter-pill" onclick="filterBooks(this,'Fiction')">Fiction</button> <button class="filter-pill" onclick="filterBooks(this,'Psychology')">Psychology</button> <button class="filter-pill" onclick="filterBooks(this,'History')">History</button> <button class="filter-pill" onclick="filterBooks(this,'Design/Tech')">Tech</button> <button class="filter-pill" onclick="filterBooks(this,'Biography')">Biography</button>
+    </div>
+    <div class="section-header reveal">
+     <h2 class="serif canva-text" data-template-id="section-collection"></h2><button class="view-all-btn" onclick="filterBooks(document.querySelector('.filter-pill'),'all')">View all &gt;</button>
+    </div>
+    <section class="collection-grid reveal" id="collection-grid"></section><!-- Trending -->
+    <div class="section-header reveal">
+     <h2 class="serif canva-text" data-template-id="section-trending"></h2>
+    </div>
+    <div class="trending-list reveal" id="trending-list"></div><!-- Staff Picks -->
+    <div class="section-header reveal">
+     <h2 class="serif canva-text" data-template-id="section-staff-picks"></h2>
+    </div>
+    <div class="staff-picks-grid reveal">
+     <div class="staff-pick-card" onclick="openBookDetails(5)"><img data-template-id="staff-pick-img-1" class="canva-image" loading="lazy">
+      <div class="staff-pick-card-body">
+       <h3 class="serif" data-template-id="staff-pick-title-1"></h3>
+       <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.3rem;" data-template-id="staff-pick-desc-1" class="canva-text"></p>
+      </div>
+     </div>
+     <div class="staff-pick-card" onclick="openBookDetails(14)"><img data-template-id="staff-pick-img-2" class="canva-image" loading="lazy">
+      <div class="staff-pick-card-body">
+       <h3 class="serif" data-template-id="staff-pick-title-2"></h3>
+       <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.3rem;" data-template-id="staff-pick-desc-2" class="canva-text"></p>
+      </div>
+     </div>
+    </div><!-- Book of the Week -->
+    <div class="section-header reveal">
+     <h2 class="serif canva-text" data-template-id="section-botw"></h2>
+    </div>
+    <div class="botw-section reveal" id="botwSection"></div><!-- Categories -->
+    <div class="section-header reveal">
+     <h2 class="serif canva-text" data-template-id="section-categories"></h2>
+    </div>
+    <section class="cat-wrapper reveal">
+     <div class="cat-item" onclick="filterByCategory('Finance')">
+      <div class="cat-img">
+       <img id="cat-img-finance" alt="Finance">
+      </div>
+      <p data-template-id="cat-label-finance" class="canva-text"></p>
+     </div>
+     <div class="cat-item" onclick="filterByCategory('Design')">
+      <div class="cat-img">
+       <img id="cat-img-design" alt="Design">
+      </div>
+      <p data-template-id="cat-label-design" class="canva-text"></p>
+     </div>
+     <div class="cat-item" onclick="filterByCategory('Business')">
+      <div class="cat-img">
+       <img id="cat-img-business" alt="Business">
+      </div>
+      <p data-template-id="cat-label-business" class="canva-text"></p>
+     </div>
+     <div class="cat-item" onclick="filterByCategory('Self-Help')">
+      <div class="cat-img">
+       <img id="cat-img-selfhelp" alt="Self Help">
+      </div>
+      <p data-template-id="cat-label-selfhelp" class="canva-text"></p>
+     </div>
+     <div class="cat-item" onclick="filterByCategory('Fiction')">
+      <div class="cat-img">
+       <img id="cat-img-fiction" alt="Fiction">
+      </div>
+      <p data-template-id="cat-label-fiction" class="canva-text"></p>
+     </div>
+    </section>
+    <section class="quote-banner reveal">
+     <h1 class="serif canva-text" style="color:white; margin-bottom:1rem;" data-template-id="quote-text"></h1>
+     <p style="color:white; font-weight:500; text-transform:uppercase;" data-template-id="quote-author" class="canva-text"></p>
+    </section>
+    <section class="newsletter reveal">
+     <h2 class="serif canva-text" data-template-id="newsletter-title"></h2>
+     <p style="color:var(--text-muted); margin-bottom:2rem;" data-template-id="newsletter-subtitle" class="canva-text"></p>
+     <div class="newsletter-form"><input type="email" placeholder="Your email address" id="newsletter-input"> <button class="btn-bronze canva-button" onclick="subscribeNewsletter()" data-template-id="newsletter-btn"></button>
+     </div>
+    </section>
+   </div><!-- LIBRARY TAB -->
+   <div id="tab-library" class="tab-content">
+    <div class="tab-container"><!-- Reading Challenge -->
+     <div class="reading-challenge reveal">
+      <h3 class="serif" style="margin-bottom:0.5rem;" data-template-id="challenge-title"></h3>
+      <p style="opacity:0.8; font-size:0.9rem;" data-template-id="challenge-subtitle" class="canva-text"></p>
+      <div class="challenge-progress-bar">
+       <div class="challenge-progress-fill" id="challengeFill" style="width:60%;"></div>
+      </div>
+      <p style="margin-top:0.5rem; font-size:0.85rem; opacity:0.8;">12 of 20 books completed</p>
+     </div>
+     <div class="reading-stats-grid reveal">
+      <div class="reading-stat-card">
+       <div style="font-size:1.5rem; margin-bottom:0.5rem;">
+        📚
+       </div>
+       <h3 id="stat-total">12</h3>
+       <p data-template-id="lib-stat-total" class="canva-text"></p>
+      </div>
+      <div class="reading-stat-card">
+       <div style="font-size:1.5rem; margin-bottom:0.5rem;">
+        ⏱️
+       </div>
+       <h3 id="stat-hours">48</h3>
+       <p data-template-id="lib-stat-hours" class="canva-text"></p>
+      </div>
+      <div class="reading-stat-card">
+       <div style="font-size:1.5rem; margin-bottom:0.5rem;">
+        🔖
+       </div>
+       <h3 id="stat-active">2</h3>
+       <p data-template-id="lib-stat-active" class="canva-text"></p>
+      </div>
+      <div class="reading-stat-card">
+       <div style="font-size:1.5rem; margin-bottom:0.5rem;">
+        ⭐
+       </div>
+       <h3 id="stat-wishlist">5</h3>
+       <p data-template-id="lib-stat-wishlist" class="canva-text"></p>
+      </div>
+     </div>
+     <div class="currently-reading reveal">
+      <h3 class="serif" data-template-id="lib-currently-reading"></h3>
+      <div class="cr-item" style="margin-top:1rem;">
+       <img class="cr-img" id="cr-img-1" alt="Atomic Habits">
+       <div style="flex:1;">
+        <h5 style="font-weight:600;">Atomic Habits</h5>
+        <p style="font-size:0.8rem; color:var(--text-muted);">James Clear</p>
+        <div class="reading-progress-bar">
+         <div class="reading-progress-fill" style="width:68%;"></div>
+        </div>
+       </div>
+      </div>
+      <div class="cr-item">
+       <img class="cr-img" id="cr-img-2" alt="Deep Work">
+       <div style="flex:1;">
+        <h5 style="font-weight:600;">Deep Work</h5>
+        <p style="font-size:0.8rem; color:var(--text-muted);">Cal Newport</p>
+        <div class="reading-progress-bar">
+         <div class="reading-progress-fill" style="width:34%;"></div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="data-list reveal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+       <h2 class="serif canva-text" data-template-id="lib-heading"></h2><button class="btn-dark canva-button" data-template-id="lib-add-btn" onclick="toggleAddBookForm()"></button>
+      </div>
+      <div class="add-book-form" id="addBookForm">
+       <h4 class="serif" data-template-id="lib-form-title" style="margin-bottom:1rem;"></h4><input type="text" id="newBookTitle" placeholder="Enter Book Title">
+       <div style="display:flex; gap:1rem;">
+        <input type="date" id="newBookDate" style="flex:1;"><select id="newBookStatus" style="flex:1; margin-bottom:1rem;"><option value="Returned">Returned</option><option value="Active">Active</option></select>
+       </div>
+       <div style="display:flex; gap:1rem; margin-top:1rem;">
+        <button class="btn-bronze canva-button" onclick="submitNewBook()" data-template-id="lib-save-btn"></button><button class="btn-outline canva-button" onclick="toggleAddBookForm()" data-template-id="lib-cancel-btn"></button>
+       </div>
+      </div>
+      <ol id="library-list"></ol>
+     </div>
+    </div>
+   </div><!-- CATEGORY TAB -->
+   <div id="tab-category" class="tab-content">
+    <div class="tab-container">
+     <h2 class="serif canva-text" data-template-id="cat-page-title"></h2>
+     <p style="color:var(--text-muted); margin-top:0.5rem;" data-template-id="cat-page-subtitle" class="canva-text"></p>
+     <div class="category-full-grid" id="categoryFullGrid"></div>
+    </div>
+   </div><!-- COMMUNITY TAB -->
+   <div id="tab-community" class="tab-content">
+    <div class="tab-container">
+     <div class="community-input-bar reveal"><img id="community-avatar" style="width:38px; height:38px; border-radius:50%; object-fit:cover;" alt="Avatar"> <input type="text" id="community-post-input" placeholder="Share your thoughts..."> <button class="btn-dark canva-button" data-template-id="community-post-btn" onclick="submitCommunityPost()"></button>
+     </div>
+     <div class="community-tabs reveal"><button class="community-tab active" onclick="filterCommunity(this,'all')">All Posts</button> <button class="community-tab" onclick="filterCommunity(this,'review')">Reviews</button> <button class="community-tab" onclick="filterCommunity(this,'recommendation')">Recommendations</button> <button class="community-tab" onclick="filterCommunity(this,'discussion')">Discussions</button>
+     </div>
+     <div id="community-posts-container">
+      <div class="forum-post reveal" data-post-type="review">
+       <div class="post-header">
+        <img src="https://ui-avatars.com/api/?name=Marcus&amp;background=bfa58a&amp;color=fff" style="width:40px; border-radius:50%;" alt="User">
+        <div>
+         <h4>Marcus Thorne</h4>
+         <p style="font-size:0.8rem; color:var(--text-muted);">2 hours ago · <span style="background:var(--green-light); color:var(--green-dark); font-size:0.7rem; padding:0.1rem 0.5rem; border-radius:50px; font-weight:600;">Review</span></p>
+        </div>
+       </div>
+       <p>Just finished reading <strong>The Psychology of Money</strong>. The lessons on compounding are completely unexpected!</p>
+       <div style="margin-top:1rem; color:var(--bronze-dark); display:flex; gap:1rem; cursor:pointer;">
+        <span onclick="likePost(this)"><i data-lucide="heart" style="width:16px; vertical-align:middle;"></i> 24</span> <span><i data-lucide="message-square" style="width:16px; vertical-align:middle;"></i> 5 Replies</span>
+       </div>
+      </div>
+      <div class="forum-post reveal" data-post-type="recommendation">
+       <div class="post-header">
+        <img src="https://ui-avatars.com/api/?name=Elena&amp;background=1b4332&amp;color=fff" style="width:40px; border-radius:50%;" alt="User">
+        <div>
+         <h4>Elena Rostova</h4>
+         <p style="font-size:0.8rem; color:var(--text-muted);">5 hours ago · <span style="background:#dbeafe; color:#1d4ed8; font-size:0.7rem; padding:0.1rem 0.5rem; border-radius:50px; font-weight:600;">Recommendation</span></p>
+        </div>
+       </div>
+       <p>Looking for recommendations on clean architecture and design patterns. What should I pick up next?</p>
+       <div style="margin-top:1rem; color:var(--bronze-dark); display:flex; gap:1rem; cursor:pointer;">
+        <span onclick="likePost(this)"><i data-lucide="heart" style="width:16px; vertical-align:middle;"></i> 12</span> <span><i data-lucide="message-square" style="width:16px; vertical-align:middle;"></i> 18 Replies</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- ADMIN TAB -->
+   <div id="tab-admin" class="tab-content">
+    <div class="tab-container" style="padding-top:2rem;">
+     <div style="display:flex; justify-content:space-between; margin-bottom:2rem; align-items:center;">
+      <h2 class="serif canva-text" data-template-id="admin-title"></h2><button class="btn-dark" onclick="syncSheets()"><i data-lucide="refresh-cw" style="width:16px; margin-right:5px; vertical-align:middle;"></i> Sync</button>
+     </div>
+     <div class="admin-stats reveal">
+      <div class="stat-card">
+       <h4 data-template-id="admin-stat1-label" class="canva-text"></h4>
+       <h2 data-template-id="admin-stat1-val"></h2>
+      </div>
+      <div class="stat-card">
+       <h4 data-template-id="admin-stat2-label" class="canva-text"></h4>
+       <h2 data-template-id="admin-stat2-val"></h2>
+      </div>
+      <div class="stat-card">
+       <h4 data-template-id="admin-stat3-label" class="canva-text"></h4>
+       <h2 style="color:#d64545;" data-template-id="admin-stat3-val"></h2>
+      </div>
+      <div class="stat-card">
+       <h4 data-template-id="admin-stat4-label" class="canva-text"></h4>
+       <h2 data-template-id="admin-stat4-val"></h2>
+      </div>
+     </div>
+     <div class="admin-chart reveal">
+      <h4 class="serif canva-text" data-template-id="admin-chart-title"></h4>
+      <div class="bar-chart" id="adminBarChart"></div>
+     </div>
+     <div class="data-list reveal">
+      <h3 class="serif canva-text" data-template-id="admin-history-title" style="margin-bottom:1.5rem;"></h3>
+      <ol id="admin-list-body"></ol>
+     </div>
+    </div>
+   </div><!-- SETTINGS TAB -->
+   <div id="tab-settings" class="tab-content">
+    <div class="tab-container">
+     <div class="reveal" style="background:var(--white); padding:2.5rem; border-radius:20px; border:1px solid var(--border-light); max-width:600px;">
+      <h2 class="serif canva-text" data-template-id="settings-title" style="margin-bottom:1.5rem;"></h2>
+      <div class="form-group" style="margin-bottom:1.5rem;">
+       <label data-template-id="settings-name-label" class="canva-text" style="display:block; margin-bottom:0.5rem; font-weight:500;"></label><input type="text" id="settingsName" placeholder="Enter your name" style="width:100%; padding:1rem; border-radius:10px; border:1px solid var(--border-light); background:var(--bg-cream); font-family:inherit; color:var(--text-main);">
+      </div><button class="btn-bronze canva-button" onclick="saveSettings()" data-template-id="settings-save-btn"></button>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <div class="footer-grid">
+     <div>
+      <h3 class="serif canva-text" data-template-id="footer-heading" style="font-size:1.8rem; margin-bottom:1rem;"></h3>
+      <p style="color:var(--text-muted);" data-template-id="footer-desc" class="canva-text"></p>
+     </div>
+     <div>
+      <h4 style="margin-bottom:1rem; color:var(--text-muted); text-transform:uppercase; font-size:0.85rem;" data-template-id="footer-col2-title" class="canva-text"></h4>
+      <p style="cursor:pointer; margin-bottom:0.5rem;" onclick="switchTab('tab-home')" data-template-id="footer-link-home" class="canva-link"></p>
+      <p style="cursor:pointer; margin-bottom:0.5rem;" onclick="switchTab('tab-library')" data-template-id="footer-link-library" class="canva-link"></p>
+     </div>
+     <div>
+      <h4 style="margin-bottom:1rem; color:var(--text-muted); text-transform:uppercase; font-size:0.85rem;" data-template-id="footer-col3-title" class="canva-text"></h4>
+      <p style="cursor:pointer; margin-bottom:0.5rem;" data-template-id="footer-privacy" class="canva-link"></p>
+      <p style="margin-top:2rem; font-size:0.9rem; color:var(--text-muted);" data-template-id="footer-copyright" class="canva-text"></p>
+     </div>
+    </div>
+    <div class="footer-bottom-logo serif canva-text" data-template-id="footer-big-logo"></div>
+   </footer>
+  </div><!-- CART DRAWER -->
+  <div class="modal-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <div class="cart-drawer" id="cartDrawer">
+   <div class="cart-header">
+    <h3 class="serif canva-text" data-template-id="cart-title"></h3>
+    <div onclick="closeCart()" style="cursor:pointer; color:var(--text-muted);">
+     <i data-lucide="x"></i>
+    </div>
+   </div>
+   <div class="cart-tabs-row">
+    <button class="cart-tab active" id="cartTabBtn" onclick="switchCartTab('cart')">Cart</button><button class="cart-tab" id="wishlistTabBtn" onclick="switchCartTab('wishlist')">Wishlist</button>
+   </div>
+   <div class="cart-body" id="cartBody">
+    <p style="text-align:center; color:var(--text-muted); margin-top:2rem;" data-template-id="cart-empty" class="canva-text"></p>
+   </div>
+   <div class="cart-footer">
+    <div class="cart-total">
+     <span data-template-id="cart-total-label" class="canva-text"></span><span id="cartTotal">$0.00</span>
+    </div><button class="btn-dark canva-button" style="width:100%; padding:1rem;" data-template-id="cart-checkout-btn" onclick="showToast('Proceeding to checkout...','credit-card')"></button>
+   </div>
+  </div>
+  <div class="toast-container" id="toastBox"></div>
+  <script>
         lucide.createIcons();
 
-        // 2. Auth & Session Simulation
+        const storeBooks = [
+            { id:1, title:"The Psychology of Money", author:"Morgan Housel", category:"Finance", pages:342, year:2020, price:24.99, rating:4.8, badge:"bestseller", img:"https://images.pexels.com/photos/4386431/pexels-photo-4386431.jpeg?auto=compress&cs=tinysrgb&w=400", desc:"Timeless lessons on wealth, greed, and happiness." },
+            { id:2, title:"Company of One", author:"Paul Jarvis", category:"Business", pages:272, year:2019, price:18.50, rating:4.5, badge:null, img:"https://images.pexels.com/photos/3153198/pexels-photo-3153198.jpeg?auto=compress&cs=tinysrgb&w=400", desc:"What if the real key to a richer career was to be a company of one?" },
+            { id:3, title:"How Innovation Works", author:"Matt Ridley", category:"History/Tech", pages:416, year:2020, price:21.00, rating:4.3, badge:"new", img:"https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=400", desc:"Chronicles the history of innovation." },
+            { id:4, title:"The Picture of Dorian Gray", author:"Oscar Wilde", category:"Fiction", pages:254, year:1890, price:15.99, rating:4.6, badge:"classic", img:"https://images.pexels.com/photos/1907785/pexels-photo-1907785.jpeg?auto=compress&cs=tinysrgb&w=400", desc:"Oscar Wilde's only novel about eternal youth." },
+            { id:5, title:"Atomic Habits", author:"James Clear", category:"Self-Help", pages:320, year:2018, price:19.99, rating:4.9, badge:"bestseller", img:"https://images.pexels.com/photos/4050315/pexels-photo-4050315.jpeg?auto=compress&cs=tinysrgb&w=400", desc:"A proven framework for improving every day." },
+            { id:6, title:"Deep Work", author:"Cal Newport", category:"Self-Help", pages:304, year:2016, price:22.50, rating:4.7, badge:null, img:"https://images.pexels.com/photos/4065876/pexels-photo-4065876.jpeg?auto=compress&cs=tinysrgb&w=400", desc:"Rules for focused success in a distracted world." },
+            { id:7, title:"Thinking, Fast and Slow", author:"Daniel Kahneman", category:"Psychology", pages:499, year:2011, price:25.00, rating:4.8, badge:null, img:"https://images.pexels.com/photos/3825517/pexels-photo-3825517.jpeg?auto=compress&cs=tinysrgb&w=400", desc:"A groundbreaking tour of the mind." },
+            { id:8, title:"Sapiens", author:"Yuval Noah Harari", category:"History", pages:464, year:2015, price:20.00, rating:4.7, badge:"bestseller", img:"https://images.pexels.com/photos/2166553/pexels-photo-2166553.jpeg?auto=compress&cs=tinysrgb&w=400", desc:"A brief history of humankind." },
+            { id:9, title:"1984", author:"George Orwell", category:"Fiction", pages:328, year:1949, price:14.50, rating:4.9, badge:"classic", img:"https://images.pexels.com/photos/6410753/pexels-photo-6410753.jpeg?auto=compress&cs=tinysrgb&w=400", desc:"A seminal text that grows more haunting." },
+            { id:10, title:"Clean Code", author:"Robert C. Martin", category:"Design/Tech", pages:464, year:2008, price:45.00, rating:4.6, badge:null, img:"https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=400", desc:"A handbook of agile software craftsmanship." },
+            { id:11, title:"The Alchemist", author:"Paulo Coelho", category:"Fiction", pages:163, year:1988, price:16.99, rating:4.8, badge:"classic", img:"https://images.pexels.com/photos/1766838/pexels-photo-1766838.jpeg?auto=compress&cs=tinysrgb&w=400", desc:"An enchanting novel about following your dreams." },
+            { id:12, title:"Steve Jobs", author:"Walter Isaacson", category:"Biography", pages:656, year:2011, price:28.00, rating:4.5, badge:null, img:"https://images.pexels.com/photos/1029757/pexels-photo-1029757.jpeg?auto=compress&cs=tinysrgb&w=400", desc:"The authorised biography of the creative genius." },
+            { id:13, title:"The Lean Startup", author:"Eric Ries", category:"Business", pages:299, year:2011, price:20.50, rating:4.4, badge:null, img:"https://images.pexels.com/photos/5356215/pexels-photo-5356215.jpeg?auto=compress&cs=tinysrgb&w=400", desc:"Continuous innovation for radically successful businesses." },
+            { id:14, title:"Dune", author:"Frank Herbert", category:"Fiction", pages:688, year:1965, price:18.99, rating:4.9, badge:"classic", img:"https://images.pexels.com/photos/3410224/pexels-photo-3410224.jpeg?auto=compress&cs=tinysrgb&w=400", desc:"The story of Paul Atreides on the desert planet Arrakis." },
+            { id:15, title:"Zero to One", author:"Peter Thiel", category:"Business", pages:195, year:2014, price:22.00, rating:4.6, badge:"new", img:"https://images.pexels.com/photos/6321232/pexels-photo-6321232.jpeg?auto=compress&cs=tinysrgb&w=400", desc:"Notes on startups, or how to build the future." },
+            { id:16, title:"Ikigai", author:"Héctor García", category:"Self-Help", pages:194, year:2017, price:15.99, rating:4.5, badge:"new", img:"https://images.pexels.com/photos/3822622/pexels-photo-3822622.jpeg?auto=compress&cs=tinysrgb&w=400", desc:"The Japanese secret to a long and happy life." },
+            { id:17, title:"Educated", author:"Tara Westover", category:"Biography", pages:352, year:2018, price:19.00, rating:4.8, badge:"bestseller", img:"https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=400", desc:"A memoir about leaving a survivalist family." },
+            { id:18, title:"Rich Dad Poor Dad", author:"Robert Kiyosaki", category:"Finance", pages:207, year:1997, price:17.99, rating:4.4, badge:"bestseller", img:"https://images.pexels.com/photos/6801648/pexels-photo-6801648.jpeg?auto=compress&cs=tinysrgb&w=400", desc:"What the rich teach their kids about money." },
+            { id:19, title:"The Midnight Library", author:"Matt Haig", category:"Fiction", pages:304, year:2020, price:21.50, rating:4.7, badge:"new", img:"https://images.pexels.com/photos/2908984/pexels-photo-2908984.jpeg?auto=compress&cs=tinysrgb&w=400", desc:"Between life and death there is a library." },
+            { id:20, title:"A Brief History of Time", author:"Stephen Hawking", category:"History", pages:212, year:1988, price:16.99, rating:4.7, badge:"classic", img:"https://images.pexels.com/photos/956981/pexels-photo-956981.jpeg?auto=compress&cs=tinysrgb&w=400", desc:"From the Big Bang to black holes." }
+        ];
+
+        const categoryData = [
+            { name:"Finance", count:42, img:"https://images.pexels.com/photos/4386431/pexels-photo-4386431.jpeg?auto=compress&cs=tinysrgb&w=400" },
+            { name:"Business", count:65, img:"https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=400" },
+            { name:"Self-Help", count:88, img:"https://images.pexels.com/photos/3822622/pexels-photo-3822622.jpeg?auto=compress&cs=tinysrgb&w=400" },
+            { name:"Fiction", count:120, img:"https://images.pexels.com/photos/2908984/pexels-photo-2908984.jpeg?auto=compress&cs=tinysrgb&w=400" },
+            { name:"Psychology", count:37, img:"https://images.pexels.com/photos/8378726/pexels-photo-8378726.jpeg?auto=compress&cs=tinysrgb&w=400" },
+            { name:"History", count:53, img:"https://images.pexels.com/photos/2166553/pexels-photo-2166553.jpeg?auto=compress&cs=tinysrgb&w=400" },
+            { name:"Design/Tech", count:29, img:"https://images.pexels.com/photos/1762851/pexels-photo-1762851.jpeg?auto=compress&cs=tinysrgb&w=400" },
+            { name:"Biography", count:44, img:"https://images.pexels.com/photos/1029757/pexels-photo-1029757.jpeg?auto=compress&cs=tinysrgb&w=400" }
+        ];
+
+        const monthlyBorrows = [280,340,390,310,420,480,390,510,460,520,490,560];
+        const monthLabels = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
         let currentUser = null;
         let isSignupMode = false;
+        let cart = [];
+        let wishlist = [];
+        let activeCartTab = 'cart';
 
         window.onload = () => {
-            if (!localStorage.getItem('unity_lib_session_v5')) {
-                const overlay = document.getElementById('authOverlay');
-                overlay.style.display = 'flex';
-                setTimeout(() => overlay.classList.add('show'), 10);
+            if (!localStorage.getItem('unity_lib_session_v4')) {
+                const o = document.getElementById('authOverlay');
+                o.style.display = 'flex';
+                setTimeout(() => o.classList.add('show'), 10);
             } else {
-                currentUser = JSON.parse(localStorage.getItem('unity_lib_user_v5'));
+                currentUser = JSON.parse(localStorage.getItem('unity_lib_user_v4'));
                 updateAuthUI();
             }
-            renderStoreData();
+            renderStoreData(storeBooks);
+            renderTrending();
+            renderBoTW();
             renderUserLibrary();
             renderAdminData();
+            renderAdminChart();
+            renderCategoryGrid();
+            loadImages();
+            initPromoCarousel();
         };
 
+        // Auth
         function toggleAuthMode() {
             isSignupMode = !isSignupMode;
             document.getElementById('authTitle').innerText = isSignupMode ? 'Create Account' : 'Welcome Back';
@@ -789,317 +782,197 @@
             document.getElementById('authToggleText').innerText = isSignupMode ? 'Already have an account? Log in' : "Don't have an account? Sign up";
             document.getElementById('nameGroup').style.display = isSignupMode ? 'block' : 'none';
         }
-
         function handleAuth(e) {
             e.preventDefault();
             const email = document.getElementById('authEmail').value;
             const name = isSignupMode ? document.getElementById('authName').value : email.split('@')[0];
-            
-            currentUser = { name: name || 'User', email: email, role: email.includes('admin') ? 'admin' : 'customer' };
-            localStorage.setItem('unity_lib_session_v5', 'true');
-            localStorage.setItem('unity_lib_user_v5', JSON.stringify(currentUser));
-            
+            currentUser = { name: name||'User', email, role: email.includes('admin') ? 'admin' : 'customer' };
+            localStorage.setItem('unity_lib_session_v4', 'true');
+            localStorage.setItem('unity_lib_user_v4', JSON.stringify(currentUser));
             document.getElementById('authOverlay').classList.remove('show');
             setTimeout(() => document.getElementById('authOverlay').style.display = 'none', 300);
-            
-            showToast(`Connected securely. Welcome, ${currentUser.name}!`, 'shield-check');
+            showToast(`Welcome, ${currentUser.name}!`, 'shield-check');
             updateAuthUI();
         }
-
-        function logout() {
-            localStorage.removeItem('unity_lib_session_v5');
-            localStorage.removeItem('unity_lib_user_v5');
-            location.reload();
-        }
-
+        function logout() { localStorage.removeItem('unity_lib_session_v4'); localStorage.removeItem('unity_lib_user_v4'); location.reload(); }
         function updateAuthUI() {
-            if(currentUser) {
-                document.getElementById('header-username').innerText = currentUser.name;
-                document.getElementById('header-avatar').src = `https://ui-avatars.com/api/?name=${currentUser.name}&background=1b4332&color=fff`;
-                document.getElementById('settingsName').value = currentUser.name;
-                
-                if(currentUser.role === 'admin') {
-                    document.getElementById('nav-admin').style.display = 'flex';
-                }
-            }
+            if (!currentUser) return;
+            document.getElementById('header-username').innerText = currentUser.name;
+            document.getElementById('header-avatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.name)}&background=1b4332&color=fff`;
+            document.getElementById('community-avatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.name)}&background=1b4332&color=fff`;
+            document.getElementById('settingsName').value = currentUser.name;
+            if (currentUser.role === 'admin') document.getElementById('nav-admin').style.display = 'flex';
         }
+        function saveSettings() { if(currentUser){ currentUser.name=document.getElementById('settingsName').value; localStorage.setItem('unity_lib_user_v4',JSON.stringify(currentUser)); updateAuthUI(); showToast('Settings saved','database'); } }
 
-        function saveSettings() {
-            if(currentUser) {
-                currentUser.name = document.getElementById('settingsName').value;
-                localStorage.setItem('unity_lib_user_v5', JSON.stringify(currentUser));
-                updateAuthUI();
-                showToast('Settings saved to database', 'database');
-            }
-        }
-
-        // Mobile Menu Logic
-        function toggleMobileMenu() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('sidebarOverlay');
-            sidebar.classList.toggle('open');
-            if(sidebar.classList.contains('open')) {
-                overlay.classList.add('show');
-            } else {
-                overlay.classList.remove('show');
-            }
-        }
-
-        // 3. Tab Logic
+        // Tabs
         const navItems = document.querySelectorAll('.sidebar .nav-item[data-target]');
         const tabContents = document.querySelectorAll('.tab-content');
-        const dynamicTitle = document.getElementById('dynamic-title');
-
-        function switchTab(targetId) {
-            navItems.forEach(item => {
-                if(item.getAttribute('data-target') === targetId) {
-                    item.classList.add('active');
-                    const spanText = item.querySelector('span').innerText;
-                    dynamicTitle.innerText = spanText;
-                } else {
-                    item.classList.remove('active');
-                }
-            });
-
-            tabContents.forEach(tab => {
-                tab.classList.remove('active');
-                if (tab.id === targetId) {
-                    tab.classList.add('active');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
-            });
-            // Close mobile menu if open
+        function switchTab(id) {
+            navItems.forEach(i => { i.classList.toggle('active', i.getAttribute('data-target')===id); });
+            tabContents.forEach(t => { t.classList.toggle('active', t.id===id); });
+            const active = document.querySelector(`.nav-item[data-target="${id}"] span`);
+            if(active) document.getElementById('dynamic-title').innerText = active.textContent;
             document.getElementById('sidebar').classList.remove('open');
-            document.getElementById('sidebarOverlay').classList.remove('show');
+            window.scrollTo({top:0,behavior:'smooth'});
+        }
+        navItems.forEach(i => i.addEventListener('click', () => switchTab(i.getAttribute('data-target'))));
+
+        // Promo Carousel
+        let promoIdx = 0;
+        function initPromoCarousel() {
+            const track = document.getElementById('promoTrack');
+            const tiles = track.children.length;
+            const dots = document.getElementById('promoDots');
+            dots.innerHTML = '';
+            for(let i=0; i<tiles; i++) {
+                const d = document.createElement('div');
+                d.className = 'promo-dot' + (i===0?' active':'');
+                d.onclick = () => goToPromo(i);
+                dots.appendChild(d);
+            }
+            setInterval(() => goToPromo((promoIdx+1)%tiles), 4000);
+        }
+        function goToPromo(idx) {
+            promoIdx = idx;
+            document.getElementById('promoTrack').style.transform = `translateX(-${idx*100}%)`;
+            document.querySelectorAll('.promo-dot').forEach((d,i) => d.classList.toggle('active', i===idx));
         }
 
-        navItems.forEach(item => {
-            item.addEventListener('click', () => switchTab(item.getAttribute('data-target')));
-        });
-
-        // 4. Data Injection & About Modal
-        const storeBooks = [
-            { id: 1, title: "The Psychology of Money", author: "Morgan Housel", category: "Finance", pages: 342, year: 2020, price: 24.99, img: "https://images.unsplash.com/photo-1592496431122-2349e0fbc666?auto=format&fit=crop&q=80&w=400", desc: "Timeless lessons on wealth, greed, and happiness. Doing well with money isn't necessarily about what you know. It's about how you behave." },
-            { id: 2, title: "Company of One", author: "Paul Jarvis", category: "Business", pages: 272, year: 2019, price: 18.50, img: "https://images.unsplash.com/photo-1554774853-719586f82d77?auto=format&fit=crop&q=80&w=400", desc: "What if the real key to a richer and more fulfilling career was not to create and scale a new startup, but rather, to be able to work for yourself, determine your own hours, and become a highly profitable and sustainable company of one?" },
-            { id: 3, title: "How Innovation Works", author: "Matt Ridley", category: "Tech", pages: 416, year: 2020, price: 21.00, img: "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80&w=400", desc: "Building on his bestseller The Rational Optimist, Matt Ridley chronicles the history of innovation, arguing that we need to change the way we think about it, from a top-down process to an organic, bottom-up one." },
-            { id: 4, title: "The Picture of Dorian Gray", author: "Oscar Wilde", category: "Fiction", pages: 254, year: 1890, price: 15.99, img: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=400", desc: "Oscar Wilde’s only novel is the dreamlike story of a young man who sells his soul for eternal youth and beauty. A classic that remains as relevant today as when it was first published." },
-            { id: 5, title: "Atomic Habits", author: "James Clear", category: "Self-Help", pages: 320, year: 2018, price: 19.99, img: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=400", desc: "No matter your goals, Atomic Habits offers a proven framework for improving--every day. James Clear reveals practical strategies to form good habits and break bad ones." },
-            { id: 6, title: "Deep Work", author: "Cal Newport", category: "Self-Help", pages: 304, year: 2016, price: 22.50, img: "https://images.unsplash.com/photo-1629992101753-56d196c8aced?auto=format&fit=crop&q=80&w=400", desc: "Rules for focused success in a distracted world. Deep work is the ability to focus without distraction on a cognitively demanding task. It's a skill that allows you to quickly master complicated information." },
-            { id: 7, title: "Thinking, Fast and Slow", author: "Daniel Kahneman", category: "Psychology", pages: 499, year: 2011, price: 25.00, img: "https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&q=80&w=400", desc: "The phenomenal New York Times bestseller by the Nobel Prize-winning psychologist. Kahneman takes us on a groundbreaking tour of the mind and explains the two systems that drive the way we think." },
-            { id: 8, title: "Sapiens", author: "Yuval Noah Harari", category: "History", pages: 464, year: 2015, price: 20.00, img: "https://images.unsplash.com/photo-1589998059171-988d887df646?auto=format&fit=crop&q=80&w=400", desc: "A brief history of humankind. Earth is 4.5 billion years old. In just a fraction of that time, one species among countless others has conquered it: us. Harari explores how we got here." }
-        ];
-
-        function renderStoreData() {
-            // Horizontal recommendations (Top 4)
-            const recGrid = document.getElementById('recommendation-carousel');
-            recGrid.innerHTML = '';
-            for(let i=0; i<4; i++) {
-                const book = storeBooks[i];
-                recGrid.innerHTML += `
-                    <div class="book-rec-card-small" onclick="openBookDetails(${book.id})">
-                        <div class="fav-icon" onclick="event.stopPropagation(); addToCart(${book.id})" title="Add to Cart">
-                            <i data-lucide="plus" style="width:16px;"></i>
-                        </div>
-                        <img src="${book.img}" alt="${book.title}">
-                    </div>`;
-            }
-
-            // Full Collection Grid
-            const collectionGrid = document.getElementById('collection-grid');
-            collectionGrid.innerHTML = '';
-            storeBooks.forEach(book => {
-                collectionGrid.innerHTML += `
-                    <div class="book-item-card" onclick="openBookDetails(${book.id})">
-                        <div class="book-img-box">
-                            <img src="${book.img}" alt="${book.title}">
-                        </div>
-                        <h4 class="serif">${book.title}</h4>
-                        <p>${book.author}</p>
-                        <div class="card-bottom">
-                            <span class="card-price">$${book.price.toFixed(2)}</span>
-                            <button class="add-icon-btn" onclick="event.stopPropagation(); addToCart(${book.id})" title="Add to Cart">
-                                <i data-lucide="plus" style="width:18px;"></i>
-                            </button>
-                        </div>
-                    </div>`;
+        // Render books
+        function renderStoreData(books) {
+            const grid = document.getElementById('collection-grid');
+            grid.innerHTML = '';
+            books.forEach(book => {
+                const badgeHtml = book.badge ? `<span class="book-badge badge-${book.badge}">${book.badge==='bestseller'?'🔥 Best Seller':book.badge==='new'?'✨ New':'📚 Classic'}</span>` : '';
+                grid.innerHTML += `<div class="book-item-card" onclick="openBookDetails(${book.id})"><div class="book-img-box">${badgeHtml}<button class="wishlist-btn ${wishlist.find(w=>w.id===book.id)?'wishlisted':''}" onclick="event.stopPropagation();toggleWishlist(${book.id},this)"><i data-lucide="heart" style="width:16px;"></i></button><img src="${book.img}" alt="${book.title}"></div><div class="book-rating"><span style="color:#f59e0b; font-size:0.85rem;">${'★'.repeat(Math.round(book.rating))+'☆'.repeat(5-Math.round(book.rating))}</span><span style="font-size:0.75rem; color:var(--text-muted); margin-left:2px;">(${book.rating})</span></div><h4 class="serif">${book.title}</h4><p>${book.author}</p><div class="card-bottom"><span class="card-price">$${book.price.toFixed(2)}</span><button class="add-icon-btn" onclick="event.stopPropagation();addToCart(${book.id})"><i data-lucide="plus" style="width:20px;"></i></button></div></div>`;
             });
             lucide.createIcons();
             window.dispatchEvent(new Event('scroll'));
         }
 
-        // Book Details Modal Logic
-        function openBookDetails(id) {
-            const book = storeBooks.find(b => b.id === id);
-            if(!book) return;
-            
-            document.getElementById('bdImg').src = book.img;
-            document.getElementById('bdTitle').innerText = book.title;
-            document.getElementById('bdAuthor').innerText = book.author;
-            document.getElementById('bdCategory').innerText = book.category;
-            document.getElementById('bdYear').innerText = book.year;
-            document.getElementById('bdPages').innerText = book.pages;
-            document.getElementById('bdDesc').innerText = book.desc;
-            document.getElementById('bdPrice').innerText = `$${book.price.toFixed(2)}`;
-            
-            const addBtn = document.getElementById('bdAddBtn');
-            addBtn.onclick = () => {
-                addToCart(book.id);
-                closeBookDetails();
-            };
-
-            const overlay = document.getElementById('bookDetailsOverlay');
-            overlay.style.display = 'flex';
+        function filterBooks(btn, cat) {
+            document.querySelectorAll('.filter-pill').forEach(p=>p.classList.remove('active'));
+            if(btn) btn.classList.add('active');
+            renderStoreData(cat==='all' ? storeBooks : storeBooks.filter(b=>b.category===cat||b.category.includes(cat)));
         }
+        function filterByCategory(c) { switchTab('tab-home'); filterBooks(null, c); }
 
-        function closeBookDetails() {
-            document.getElementById('bookDetailsOverlay').style.display = 'none';
+        function doSearch() {
+            const q = document.getElementById('searchInput').value.toLowerCase().trim();
+            const cat = document.getElementById('searchCategory').value;
+            let r = storeBooks;
+            if(cat!=='All Categories') r = r.filter(b=>b.category.toLowerCase().includes(cat.toLowerCase()));
+            if(q) r = r.filter(b=>b.title.toLowerCase().includes(q)||b.author.toLowerCase().includes(q));
+            renderStoreData(r);
+            if(!r.length) showToast('No books found','search');
+            else showToast(`Found ${r.length} book(s)`,'check-circle');
         }
+        document.getElementById('searchInput').addEventListener('keydown', e => { if(e.key==='Enter') doSearch(); });
 
-        // Feature: Custom Borrowed Books Tracker
-        let myLibraryBooks = [
-            { title: "Deep Work", date: "2026-04-20", status: "Active" },
-            { title: "Atomic Habits", date: "2025-11-15", status: "Returned" }
-        ];
-
-        function renderUserLibrary() {
-            const list = document.getElementById('library-list');
-            list.innerHTML = '';
-            myLibraryBooks.forEach((book, index) => {
-                const statusColor = book.status === "Active" ? "color: var(--green-dark)" : "color: var(--text-muted)";
-                list.innerHTML += `
-                    <li>
-                        <strong>${book.title}</strong><br>
-                        Borrowed: ${book.date} | Status: <span style="font-weight:600; ${statusColor}">${book.status}</span><br>
-                        <button class="btn-outline" style="margin-top:10px; padding: 0.4rem 1rem; font-size: 0.85rem;" onclick="removeLibraryBook(${index})">Remove Record</button>
-                    </li>
-                `;
+        function renderTrending() {
+            const ids = [5,8,1,7,11];
+            const c = document.getElementById('trending-list');
+            ids.forEach((id,i) => {
+                const b = storeBooks.find(x=>x.id===id);
+                c.innerHTML += `<div class="trending-item" onclick="openBookDetails(${b.id})"><span class="trending-num">${i+1}</span><img class="trending-img" src="${b.img}" alt="${b.title}"><div style="flex:1;"><h4 class="serif">${b.title}</h4><p style="font-size:0.8rem; color:var(--text-muted);">${b.author} · ${b.category}</p></div><span style="font-weight:700; color:var(--green-dark);">$${b.price.toFixed(2)}</span></div>`;
             });
         }
 
-        function toggleAddBookForm() {
-            const form = document.getElementById('addBookForm');
-            form.style.display = form.style.display === 'none' || form.style.display === '' ? 'block' : 'none';
-        }
-
-        function submitNewBook() {
-            const title = document.getElementById('newBookTitle').value;
-            const date = document.getElementById('newBookDate').value;
-            const status = document.getElementById('newBookStatus').value;
-
-            if(title && date) {
-                myLibraryBooks.push({ title, date, status });
-                renderUserLibrary();
-                document.getElementById('newBookTitle').value = '';
-                document.getElementById('newBookDate').value = '';
-                toggleAddBookForm();
-                showToast('Record saved to your library!', 'check-circle');
-            } else {
-                showToast('Please fill all fields', 'alert-circle');
-            }
-        }
-
-        function removeLibraryBook(index) {
-            myLibraryBooks.splice(index, 1);
-            renderUserLibrary();
-            showToast('Record removed', 'trash-2');
-        }
-
-        // Admin Data
-        const adminBorrows = [
-            { user: "Davis Workman", title: "The Psychology of Money", due: "2026-04-24", status: "Overdue" },
-            { user: "Elena Rostova", title: "Company of One", due: "2026-04-28", status: "Active" },
-            { user: "Marcus Thorne", title: "How Innovation Works", due: "2026-05-02", status: "Active" }
-        ];
-
-        function renderAdminData() {
-            const adminBody = document.getElementById('admin-list-body');
-            adminBody.innerHTML = '';
-            adminBorrows.forEach(item => {
-                const statusClass = item.status === 'Overdue' ? 'status-overdue' : 'status-active';
-                adminBody.innerHTML += `
-                    <li>
-                        <strong>${item.user}</strong> borrowed <em>${item.title}</em><br>
-                        Due: ${item.due} - <span class="${statusClass}">${item.status}</span>
-                    </li>`;
-            });
-        }
-
-        // 5. Cart Logic
-        let cart = [];
-        const cartDrawer = document.getElementById('cartDrawer');
-        const cartOverlay = document.getElementById('cartOverlay');
-        const cartBody = document.getElementById('cartBody');
-        const cartTotal = document.getElementById('cartTotal');
-        const cartBadge = document.getElementById('cartBadge');
-
-        function openCart() {
-            cartDrawer.classList.add('open');
-            cartOverlay.style.display = 'block';
-            setTimeout(() => cartOverlay.classList.add('show'), 10);
-            updateCartUI();
-        }
-
-        function closeCart() {
-            cartDrawer.classList.remove('open');
-            cartOverlay.classList.remove('show');
-            setTimeout(() => cartOverlay.style.display = 'none', 300);
-        }
-
-        function addToCart(id) {
-            const book = storeBooks.find(b => b.id === id);
-            cart.push(book);
-            showToast(`${book.title} added!`, 'check-circle');
-            cartBadge.innerText = cart.length;
-            cartBadge.classList.add('show');
-            updateCartUI();
-        }
-
-        function removeFromCart(index) {
-            cart.splice(index, 1);
-            cartBadge.innerText = cart.length;
-            if(cart.length === 0) cartBadge.classList.remove('show');
-            updateCartUI();
-        }
-
-        function updateCartUI() {
-            if(cart.length === 0) {
-                cartBody.innerHTML = '<p style="text-align:center; color:var(--text-muted); margin-top:2rem;">Your list is currently empty.</p>';
-                cartTotal.innerText = '$0.00';
-                return;
-            }
-
-            cartBody.innerHTML = '';
-            let total = 0;
-            cart.forEach((item, index) => {
-                total += item.price;
-                cartBody.innerHTML += `
-                    <div class="cart-item">
-                        <img src="${item.img}" alt="${item.title}">
-                        <div class="cart-item-info">
-                            <h5 class="serif" style="margin-bottom:2px; font-size: 0.95rem; color: var(--text-main);">${item.title}</h5>
-                            <p style="color:var(--bronze-dark); font-weight:600; font-size: 0.9rem;">$${item.price.toFixed(2)}</p>
-                        </div>
-                        <i data-lucide="trash-2" onclick="removeFromCart(${index})" style="color:#d64545; cursor:pointer; padding:5px;"></i>
-                    </div>
-                `;
-            });
-            cartTotal.innerText = `$${total.toFixed(2)}`;
+        function renderBoTW() {
+            const b = storeBooks[13];
+            document.getElementById('botwSection').innerHTML = `<div class="botw-card"><div class="botw-img"><img src="${b.img}" alt="${b.title}"></div><div class="botw-content"><p style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--bronze-dark); margin-bottom:0.5rem;">📖 Book of the Week</p><h2 class="serif" style="font-size:1.8rem; margin-bottom:0.5rem;">${b.title}</h2><p style="color:var(--text-muted); margin-bottom:1rem;">${b.author} · ${b.category} · ${b.year}</p><p style="color:var(--text-muted); font-size:0.9rem; line-height:1.7; margin-bottom:1.5rem;">${b.desc}</p><div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap;"><span style="font-size:1.5rem; font-weight:700; color:var(--green-dark);">$${b.price.toFixed(2)}</span><button class="btn-bronze" onclick="addToCart(${b.id})"><i data-lucide="shopping-bag" style="width:18px;"></i> Add to Cart</button><button class="btn-outline" onclick="openBookDetails(${b.id})">Learn More</button></div></div></div>`;
             lucide.createIcons();
         }
 
-        // 6. Extras
-        function syncSheets() {
-            showToast('Syncing with Google Sheets API...', 'cloud-lightning');
-            setTimeout(() => showToast('Live Database synced successfully!', 'check-circle'), 1500);
+        function renderCategoryGrid() {
+            const g = document.getElementById('categoryFullGrid');
+            categoryData.forEach(c => {
+                g.innerHTML += `<div class="category-full-card" onclick="filterByCategory('${c.name}')"><img src="${c.img}" alt="${c.name}"><div class="category-full-card-body"><h3 class="serif">${c.name}</h3><p style="font-size:0.8rem; color:var(--text-muted);">Explore our curated collection</p><span class="category-count-badge">${c.count} Books</span></div></div>`;
+            });
         }
 
-        function subscribeNewsletter() {
-            const input = document.getElementById('newsletter-input');
-            if(input.value.includes('@')) {
-                showToast('Subscribed successfully!', 'mail');
-                input.value = '';
-            } else showToast('Please enter a valid email.', 'alert-circle');
+        function loadImages() {
+            const map = { 'cat-img-finance':'https://images.pexels.com/photos/4386431/pexels-photo-4386431.jpeg?auto=compress&cs=tinysrgb&w=400', 'cat-img-design':'https://images.pexels.com/photos/1762851/pexels-photo-1762851.jpeg?auto=compress&cs=tinysrgb&w=400', 'cat-img-business':'https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=400', 'cat-img-selfhelp':'https://images.pexels.com/photos/3822622/pexels-photo-3822622.jpeg?auto=compress&cs=tinysrgb&w=400', 'cat-img-fiction':'https://images.pexels.com/photos/2908984/pexels-photo-2908984.jpeg?auto=compress&cs=tinysrgb&w=400' };
+            Object.entries(map).forEach(([id,src]) => { const el=document.getElementById(id); if(el) el.src=src; });
+            document.getElementById('cr-img-1').src = 'https://images.pexels.com/photos/4050315/pexels-photo-4050315.jpeg?auto=compress&cs=tinysrgb&w=200';
+            document.getElementById('cr-img-2').src = 'https://images.pexels.com/photos/4065876/pexels-photo-4065876.jpeg?auto=compress&cs=tinysrgb&w=200';
         }
+
+        // Book Details
+        function openBookDetails(id) {
+            const b = storeBooks.find(x=>x.id===id); if(!b) return;
+            document.getElementById('bdImg').src = b.img;
+            document.getElementById('bdTitle').innerText = b.title;
+            document.getElementById('bdAuthor').innerText = b.author;
+            document.getElementById('bdCategory').innerText = b.category;
+            document.getElementById('bdYear').innerText = b.year;
+            document.getElementById('bdPages').innerText = b.pages;
+            document.getElementById('bdRating').innerText = '★ '+b.rating;
+            document.getElementById('bdDesc').innerText = b.desc;
+            document.getElementById('bdPrice').innerText = '$'+b.price.toFixed(2);
+            document.getElementById('bdWishlistBtn').onclick = () => toggleWishlist(id,null);
+            document.getElementById('bdAddBtn').onclick = () => { addToCart(id); closeBookDetails(); };
+            document.getElementById('bookDetailsOverlay').style.display = 'flex';
+            lucide.createIcons();
+        }
+        function closeBookDetails() { document.getElementById('bookDetailsOverlay').style.display = 'none'; }
+
+        // Library
+        let myLibraryBooks = [{ title:"Deep Work", date:"2026-04-20", status:"Active" },{ title:"Atomic Habits", date:"2025-11-15", status:"Returned" }];
+        function renderUserLibrary() {
+            const l = document.getElementById('library-list'); l.innerHTML = '';
+            if(!myLibraryBooks.length){ l.innerHTML='<li style="list-style:none; text-align:center; color:var(--text-muted); padding:2rem;">No books yet.</li>'; return; }
+            myLibraryBooks.forEach((b,i) => { l.innerHTML += `<li><strong>${b.title}</strong><br>Borrowed: ${b.date} | Status: <span style="font-weight:600; color:${b.status==='Active'?'var(--green-dark)':'var(--text-muted)'}">${b.status}</span><br><button class="btn-outline" style="margin-top:10px; padding:0.4rem 1rem;" onclick="removeLibraryBook(${i})">Remove</button></li>`; });
+            document.getElementById('stat-active').innerText = myLibraryBooks.filter(b=>b.status==='Active').length;
+        }
+        function toggleAddBookForm() { const f=document.getElementById('addBookForm'); f.style.display=f.style.display==='block'?'none':'block'; }
+        function submitNewBook() {
+            const t=document.getElementById('newBookTitle').value, d=document.getElementById('newBookDate').value, s=document.getElementById('newBookStatus').value;
+            if(t&&d){ myLibraryBooks.push({title:t,date:d,status:s}); renderUserLibrary(); document.getElementById('newBookTitle').value=''; document.getElementById('newBookDate').value=''; toggleAddBookForm(); showToast('Record saved!','check-circle'); }
+            else showToast('Please fill all fields','alert-circle');
+        }
+        function removeLibraryBook(i) { myLibraryBooks.splice(i,1); renderUserLibrary(); showToast('Removed','trash-2'); }
+
+        // Admin
+        const adminBorrows = [{ user:"Davis Workman", title:"The Psychology of Money", due:"2026-04-24", status:"Overdue" },{ user:"Elena Rostova", title:"Company of One", due:"2026-04-28", status:"Active" },{ user:"Marcus Thorne", title:"How Innovation Works", due:"2026-05-02", status:"Active" }];
+        function renderAdminData() { const l=document.getElementById('admin-list-body'); l.innerHTML=''; adminBorrows.forEach(i=>{ l.innerHTML+=`<li><strong>${i.user}</strong> borrowed <em>${i.title}</em> (Due: ${i.due}) - <span class="${i.status==='Overdue'?'status-overdue':'status-active'}">${i.status}</span></li>`; }); }
+        function renderAdminChart() { const c=document.getElementById('adminBarChart'); const mx=Math.max(...monthlyBorrows); c.innerHTML=''; monthlyBorrows.forEach((v,i)=>{ c.innerHTML+=`<div class="bar-wrap"><div class="bar" style="height:${(v/mx)*100}%;" title="${v}"></div><span class="bar-label">${monthLabels[i]}</span></div>`; }); }
+
+        // Cart & Wishlist
+        function switchCartTab(t) { activeCartTab=t; document.getElementById('cartTabBtn').classList.toggle('active',t==='cart'); document.getElementById('wishlistTabBtn').classList.toggle('active',t==='wishlist'); updateCartUI(); }
+        function openCart() { document.getElementById('cartDrawer').classList.add('open'); const o=document.getElementById('cartOverlay'); o.style.display='block'; setTimeout(()=>o.classList.add('show'),10); updateCartUI(); }
+        function closeCart() { document.getElementById('cartDrawer').classList.remove('open'); const o=document.getElementById('cartOverlay'); o.classList.remove('show'); setTimeout(()=>o.style.display='none',300); }
+        function addToCart(id) { const b=storeBooks.find(x=>x.id===id); cart.push(b); showToast(`"${b.title}" added to cart!`,'check-circle'); document.getElementById('cartBadge').innerText=cart.length; document.getElementById('cartBadge').classList.add('show'); updateCartUI(); }
+        function removeFromCart(i) { cart.splice(i,1); document.getElementById('cartBadge').innerText=cart.length; if(!cart.length) document.getElementById('cartBadge').classList.remove('show'); updateCartUI(); }
+        function toggleWishlist(id,btn) { const b=storeBooks.find(x=>x.id===id); const idx=wishlist.findIndex(w=>w.id===id); if(idx===-1){ wishlist.push(b); showToast(`Added to wishlist`,'heart'); if(btn) btn.classList.add('wishlisted'); } else { wishlist.splice(idx,1); showToast('Removed from wishlist','heart'); if(btn) btn.classList.remove('wishlisted'); } document.getElementById('stat-wishlist').innerText=wishlist.length; updateCartUI(); }
+        function removeFromWishlist(i) { wishlist.splice(i,1); document.getElementById('stat-wishlist').innerText=wishlist.length; updateCartUI(); }
+        function updateCartUI() {
+            const body=document.getElementById('cartBody'), total=document.getElementById('cartTotal');
+            const items = activeCartTab==='cart' ? cart : wishlist;
+            if(!items.length){ body.innerHTML='<p style="text-align:center; color:var(--text-muted); margin-top:2rem;">Empty.</p>'; total.innerText='$0.00'; return; }
+            body.innerHTML=''; let sum=0;
+            items.forEach((item,i)=>{ sum+=item.price; body.innerHTML+=`<div class="cart-item"><img src="${item.img}" alt="${item.title}"><div class="cart-item-info"><h5 class="serif" style="margin-bottom:5px; color:var(--text-main);">${item.title}</h5><p style="color:var(--bronze-dark); font-weight:600;">$${item.price.toFixed(2)}</p></div><i data-lucide="trash-2" onclick="${activeCartTab==='cart'?`removeFromCart(${i})`:`removeFromWishlist(${i})`}" style="color:#d64545; cursor:pointer;"></i></div>`; });
+            total.innerText='$'+sum.toFixed(2);
+            lucide.createIcons();
+        }
+
+        // Community
+        function filterCommunity(btn,type) { document.querySelectorAll('.community-tab').forEach(t=>t.classList.remove('active')); btn.classList.add('active'); document.querySelectorAll('#community-posts-container .forum-post').forEach(p=>{ p.style.display=(type==='all'||p.dataset.postType===type)?'block':'none'; }); }
+        function submitCommunityPost() {
+            const input=document.getElementById('community-post-input'), text=input.value.trim();
+            if(!text){ showToast('Write something first','alert-circle'); return; }
+            const name=currentUser?currentUser.name:'Guest';
+            const post=document.createElement('div'); post.className='forum-post reveal active'; post.dataset.postType='discussion';
+            post.innerHTML=`<div class="post-header"><img src="https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=1b4332&color=fff" style="width:40px; border-radius:50%;" alt="${name}"><div><h4>${name}</h4><p style="font-size:0.8rem; color:var(--text-muted);">Just now</p></div></div><p>${text}</p><div style="margin-top:1rem; color:var(--bronze-dark); display:flex; gap:1rem; cursor:pointer;"><span onclick="likePost(this)"><i data-lucide="heart" style="width:16px; vertical-align:middle;"></i> 0</span></div>`;
+            document.getElementById('community-posts-container').prepend(post);
+            input.value=''; showToast('Posted!','users'); lucide.createIcons();
+        }
+        function likePost(el) { const m=el.innerText.match(/\d+/); const c=m?parseInt(m[0])+1:1; el.innerHTML=`<i data-lucide="heart" style="width:16px; vertical-align:middle; fill:#e76f51; color:#e76f51;"></i> ${c}`; lucide.createIcons(); }
+
+        // Extras
+        function syncSheets() { showToast('Syncing...','cloud-lightning'); setTimeout(()=>showToast('Synced!','check-circle'),1500); }
+        function subscribeNewsletter() { const i=document.getElementById('newsletter-input'); if(i.value.includes('@')){ showToast('Subscribed!','mail'); i.value=''; } else showToast('Enter valid email','alert-circle'); }
 
         let isDarkMode = false;
         function toggleTheme() {
@@ -1110,20 +983,15 @@
             lucide.createIcons();
         }
 
-        function showToast(msg, iconName = 'info') {
-            const toast = document.createElement('div');
-            toast.classList.add('toast');
-            toast.innerHTML = `<i data-lucide="${iconName}"></i> ${msg}`;
-            document.getElementById('toastBox').appendChild(toast);
-            lucide.createIcons();
-            setTimeout(() => toast.remove(), 3000);
+        function showToast(msg, icon='info') {
+            const t=document.createElement('div'); t.classList.add('toast');
+            t.innerHTML=`<i data-lucide="${icon}" style="width:18px;"></i> ${msg}`;
+            document.getElementById('toastBox').appendChild(t); lucide.createIcons();
+            setTimeout(()=>t.remove(), 3000);
         }
 
-        window.addEventListener('scroll', () => {
-            document.querySelectorAll('.reveal').forEach(el => {
-                if (el.getBoundingClientRect().top < window.innerHeight - 50) el.classList.add('active');
-            });
-        });
+        window.addEventListener('scroll', () => { document.querySelectorAll('.reveal').forEach(el => { if(el.getBoundingClientRect().top < window.innerHeight-50) el.classList.add('active'); }); });
     </script>
-</body>
+  <script src="/_sdk/25045d9a217df38c.editing_sdk.js" integrity="sha512-P8YtOp9+8xclRi4/Fv8cdNbmryoIvT0A/M6Eaz/llWBrptNsVI19w8SO7I6hRSR55YnKh3INPLkF54kPEXuB5A=="></script>
+ </body>
 </html>
